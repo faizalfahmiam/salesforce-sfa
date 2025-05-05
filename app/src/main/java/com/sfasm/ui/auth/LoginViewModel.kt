@@ -1,6 +1,7 @@
 package com.sfasm.ui.auth
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.*
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.base.BaseResponse
@@ -13,7 +14,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private val userRepo = UserRepository()
     val loginResult: MutableLiveData<BaseResponse<LoginResponse>> = MutableLiveData()
 
-    fun loginUser(email: String, pwd: String) {
+    fun loginUser(username: String, pwd: String) {
 
         loginResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -21,9 +22,10 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
                 val loginRequest = LoginRequest(
                     password = pwd,
-                    email = email
+                    username = username
                 )
                 val response = userRepo.loginUser(loginRequest = loginRequest)
+                Log.e("status code",response?.code().toString())
                 if (response?.code() == 200) {
                     loginResult.value = BaseResponse.Success(response.body())
                 } else {

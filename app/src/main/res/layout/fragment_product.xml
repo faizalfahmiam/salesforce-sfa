@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/bglist"
+    android:padding="24dp"
+    android:orientation="vertical"
+    tools:context=".ui.product.ProductFragment">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:text="Produk" />
+    <SearchView
+        android:id="@+id/svSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layoutDirection="rtl"
+        android:layout_marginTop="10dp"
+        android:queryBackground="@drawable/bg_rounded_trans"
+        android:submitBackground="@drawable/bg_rounded_trans"
+        android:background="@drawable/bg_rounded_trans"
+        android:iconifiedByDefault="false"
+        android:padding="4dp"
+        android:queryHint="Cari Produk" />
+    <ProgressBar
+        android:id="@+id/pbLoading"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="40dp"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:translationZ="10dp" />
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"/>
+</androidx.appcompat.widget.LinearLayoutCompat>

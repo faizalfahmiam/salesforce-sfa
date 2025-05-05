@@ -68,7 +68,7 @@ class LoginActivity : AppCompatActivity() {
     fun doLogin() {
         val email = binding.etEmail.text.toString()
         val pwd = binding.etPassword.text.toString()
-        viewModel.loginUser(email = email, pwd = pwd)
+        viewModel.loginUser(username = email, pwd = pwd)
 
     }
 
@@ -85,9 +85,9 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun processLogin(data: LoginResponse?) {
-        showToast("Success:" + data?.message)
-        if (!data?.data?.token.isNullOrEmpty()) {
-            data?.data?.token?.let { SessionManager.saveAuthToken(this, it) }
+        showToast("Success:" )
+        if (!data?.jwtToken.isNullOrEmpty()) {
+            data?.jwtToken?.let { SessionManager.saveAuthToken(this, it) }
             navigateToHome()
         }
     }

@@ -9,7 +9,7 @@ import retrofit2.http.POST
 
 interface UserApi {
 
-    @POST("/api/authaccount/login")
+    @POST("/api-sfa-sm/auth/login")
     suspend fun loginUser(@Body loginRequest: LoginRequest): Response<LoginResponse>
 
     companion object {

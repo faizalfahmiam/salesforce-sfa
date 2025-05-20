@@ -11,10 +11,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.sfasm.R
 import com.sfasm.databinding.ActivityHomeBinding
 import com.sfasm.ui.auth.LoginActivity
-import com.sfasm.ui.customer.CustomerFragment
-import com.sfasm.ui.product.ProductFragment
-import com.sfasm.ui.salesorder.SalesOrderFragment
-import com.sfasm.ui.scanqr.VisitFragment
+import com.sfasm.ui.cart.CartActivity
+import com.sfasm.ui.profile.ProfileActivity
 import com.sfasm.utils.SessionManager
 
 class HomeActivity : AppCompatActivity() {
@@ -68,20 +66,20 @@ class HomeActivity : AppCompatActivity() {
                     binding.viewPager.currentItem = 1
                     true
                 }
-                R.id.SalesOrder -> {
+                R.id.Visit -> {
                     binding.viewPager.currentItem = 2
                     true
                 }
-
-                R.id.Product -> {
+                R.id.SalesOrder -> {
                     binding.viewPager.currentItem = 3
                     true
                 }
 
-                R.id.Visit -> {
+                R.id.Product -> {
                     binding.viewPager.currentItem = 4
                     true
                 }
+
                 else -> {
                     binding.viewPager.currentItem = 0
                     true
@@ -93,9 +91,9 @@ class HomeActivity : AppCompatActivity() {
                 when (position) {
                     0 -> binding.bottomNav.menu.findItem(R.id.Home).isChecked = true
                     1 -> binding.bottomNav.menu.findItem(R.id.Customer).isChecked = true
-                    2 -> binding.bottomNav.menu.findItem(R.id.SalesOrder).isChecked = true
-                    3 -> binding.bottomNav.menu.findItem(R.id.Product).isChecked = true
-                    4 -> binding.bottomNav.menu.findItem(R.id.Visit).isChecked = true
+                    2 -> binding.bottomNav.menu.findItem(R.id.Visit).isChecked = true
+                    3 -> binding.bottomNav.menu.findItem(R.id.SalesOrder).isChecked = true
+                    4 -> binding.bottomNav.menu.findItem(R.id.Product).isChecked = true
                 }
             }
         })
@@ -105,6 +103,15 @@ class HomeActivity : AppCompatActivity() {
             val intent = Intent(this, LoginActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
             intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
+            startActivity(intent)
+        }
+        binding.ivCart.setOnClickListener {
+            val intent = Intent(this, CartActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.ivProfile.setOnClickListener {
+            val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
 //        binding.btnLogout.setOnClickListener {

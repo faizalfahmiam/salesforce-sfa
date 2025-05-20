@@ -1,8 +1,10 @@
 package com.sfasm.utils
 
+import com.sfasm.BuildConfig
+
 object Constant {
-    const val BASE_URL = "http://sm.sunwelldev.site:8080"
+    const val BASE_URL = BuildConfig.BASE_URL
     const val PK_PAGE = "page"
     const val PK_LIMIT = "size"
-    const val PK_SIZE =15
+    const val PK_SIZE = 5
 }

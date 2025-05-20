@@ -24,7 +24,16 @@
         </activity>
         <activity android:name=".ui.auth.LoginActivity"/>
         <activity android:name=".ui.home.HomeActivity"/>
-        <activity android:name=".ui.product.DetailProductActivity"   android:exported="false"/>
+        <activity android:name=".ui.product.DetailProductActivity"/>
+        <activity android:name=".ui.customer.DetailCustomerActivity"/>
+        <activity android:name=".ui.cart.CartActivity"/>
+        <activity android:name=".ui.profile.ProfileActivity"/>
+        <activity android:name=".ui.profile.ChangePasswordActivity"/>
+        <activity android:name=".ui.visit.VisitCustomerActivity"/>
+        <activity android:name=".ui.salesorder.AddOrderActivity"/>
+        <activity android:name=".ui.salesorder.InputProductSoActivity"/>
+        <activity android:name=".ui.salesorder.SelectProductSOActivity"/>
+        <activity android:name=".ui.customer.AddCustomerActivity"/>
     </application>
 
 </manifest>

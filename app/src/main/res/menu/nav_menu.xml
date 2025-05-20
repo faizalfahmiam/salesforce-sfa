@@ -9,15 +9,15 @@
         android:icon="@drawable/ic_customer"
         android:title="Customer"  />
     <item
+        android:id="@+id/Visit"
+        android:icon="@drawable/ic_visit"
+        android:title="Check-In" />
+    <item
         android:id="@+id/SalesOrder"
-        android:icon="@drawable/ic_cart"
+        android:icon="@drawable/ic_sh_cart"
         android:title="Sales Order" />
     <item
         android:id="@+id/Product"
         android:icon="@drawable/ic_product"
         android:title="Product" />
-    <item
-        android:id="@+id/Visit"
-        android:icon="@drawable/ic_visit"
-        android:title="Visit" />
 </menu>

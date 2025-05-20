@@ -29,7 +29,7 @@ object ApiClient {
         .writeTimeout(300, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
         .addInterceptor(mHttpLoggingInterceptor)
-        .addInterceptor(sessionExpiredHandler)
+       // .addInterceptor(sessionExpiredHandler)
         .build()
     val client: Retrofit by lazy {
         Retrofit.Builder()

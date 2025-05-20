@@ -3,6 +3,9 @@ package com.sfasm.ui.splash
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
 import com.sfasm.databinding.ActivitySplashBinding
 import com.sfasm.ui.auth.LoginActivity
 import com.sfasm.ui.home.HomeActivity
@@ -19,10 +22,10 @@ class SplashActivity : AppCompatActivity() {
         setContentView(view)
         val token = SessionManager.getToken(this)
         if (!token.isNullOrBlank()) {
-            navigateToHome()
-//            Handler(Looper.getMainLooper()).postDelayed({
-//                navigateToHome()
-//            }, 3000)
+            binding.btEnter.visibility= View.INVISIBLE
+            Handler(Looper.getMainLooper()).postDelayed({
+                navigateToHome()
+            }, 1000)
         }
         binding.btEnter.setOnClickListener {
             navigateToLogin()
@@ -43,7 +46,10 @@ class SplashActivity : AppCompatActivity() {
         super.onResume()
         val token = SessionManager.getToken(this)
         if (!token.isNullOrBlank()) {
-            navigateToHome()
+            binding.btEnter.visibility= View.INVISIBLE
+            Handler(Looper.getMainLooper()).postDelayed({
+                navigateToHome()
+            }, 1000)
         }
     }
 }

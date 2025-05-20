@@ -10,8 +10,6 @@ android {
     namespace 'com.sfasm'
     compileSdk 34
     flavorDimensions =["default"]
-//    buildToolsVersion "30.0.3"
-//    flavorDimensions "default"
 
     buildFeatures {
         viewBinding true
@@ -36,12 +34,12 @@ android {
     productFlavors {
         staging {
             dimension "default"
-            buildConfigField 'String', 'BASE_URL', '"https://api-staging.setoko.co/api/"'
+            buildConfigField 'String', 'BASE_URL', '"http://sm.sunwelldev.site:8080"'
             buildConfigField 'String', 'API_VERSION', '"1.1.1"'
         }
         production {
             dimension "default"
-            buildConfigField 'String', 'BASE_URL', '"https://api.setoko.co/api/"'
+            buildConfigField 'String', 'BASE_URL', '"http://sm.sunwelldev.site:8080"'
             buildConfigField 'String', 'API_VERSION', '"1.1.    1"'
         }
     }
@@ -90,4 +88,5 @@ dependencies {
     //size dp/sp
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
     implementation 'com.intuit.ssp:ssp-android:1.0.6'
+    implementation 'com.google.android.gms:play-services-maps:18.1.0'
 }

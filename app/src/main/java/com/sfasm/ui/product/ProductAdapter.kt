@@ -22,7 +22,6 @@ class ProductAdapter() :
     private var datas = ArrayList<Product>()
     fun setData(data: List<Product>?) {
         if (data == null) return
-        datas.clear()
         datas.addAll(data)
     }
 

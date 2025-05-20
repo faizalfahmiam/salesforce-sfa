@@ -85,7 +85,6 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun processLogin(data: LoginResponse?) {
-        showToast("Success:" )
         if (!data?.jwtToken.isNullOrEmpty()) {
             data?.jwtToken?.let { SessionManager.saveAuthToken(this, it) }
             navigateToHome()

@@ -6,7 +6,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.sfasm.ui.customer.CustomerFragment
 import com.sfasm.ui.product.ProductFragment
 import com.sfasm.ui.salesorder.SalesOrderFragment
-import com.sfasm.ui.scanqr.VisitFragment
+import com.sfasm.ui.visit.VisitFragment
 
 class ViewPagerAdapter(fragmentActivity: FragmentActivity) :
     FragmentStateAdapter(fragmentActivity) {
@@ -17,9 +17,9 @@ class ViewPagerAdapter(fragmentActivity: FragmentActivity) :
         return when (position) {
             0 -> HomeFragment()
             1 -> CustomerFragment()
-            2 -> SalesOrderFragment()
-            3 -> ProductFragment()
-            4 -> VisitFragment()
+            2 -> VisitFragment()
+            3 -> SalesOrderFragment()
+            4 -> ProductFragment()
             else -> HomeFragment()
         }
     }

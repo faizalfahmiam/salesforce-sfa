@@ -24,6 +24,9 @@ class DetailProductActivity : AppCompatActivity() {
         binding = ActivityDetailProductBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+        binding.btnBack.setOnClickListener {
+            onBackPressed()
+        }
         viewModel.DetailProductsResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
@@ -33,7 +36,7 @@ class DetailProductActivity : AppCompatActivity() {
                 is BaseResponse.Success -> {
                     stopLoading()
                     val data = it.data
-                    binding.tvNamaProduk.text = data?.name
+                    binding.tvProductName.text = data?.name
                    // processLogin(it.data)
                 }
 

@@ -49,14 +49,14 @@ class ProductViewModel(application: Application) : AndroidViewModel(application)
             }
         }
     }
-    fun searchProduct(key:String,context: Context) {
+    fun searchProduct(key:String,context: Context,page:Int) {
         productsResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
                 val param=ProductRequest(
                     name = key
                 )
-                val response = productRepo.searchProduct(1,context,param)
+                val response = productRepo.searchProduct(page,context,param)
                 if (response?.code() == 200) {
                     productsResult.value = BaseResponse.Success(response.body())
                 } else {

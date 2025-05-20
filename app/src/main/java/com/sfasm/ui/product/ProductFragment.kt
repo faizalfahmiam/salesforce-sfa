@@ -9,8 +9,11 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.base.BaseResponse
+import com.sfasm.data.remote.response.Product
 import com.sfasm.databinding.FragmentProductBinding
+import com.sfasm.utils.EndlessRecyclerViewScrollListener
 
 class ProductFragment : Fragment() {
 
@@ -18,6 +21,11 @@ class ProductFragment : Fragment() {
     private lateinit var binding: FragmentProductBinding
     private lateinit var ProductAdapter: ProductAdapter
     private lateinit var linearLayoutManager: LinearLayoutManager
+    private var datas = ArrayList<Product>()
+    var isSearch = false
+    var keyword=""
+    var page = 1
+    lateinit var dataProduct :MutableList<Product>
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -44,7 +52,10 @@ class ProductFragment : Fragment() {
                     stopLoading()
                     val datap = it.data
                     datap?.data.let { prod ->
-                        ProductAdapter.setData(prod)
+                        if (prod != null) {
+                            datas.addAll(prod)
+                        }
+                        ProductAdapter.setData(datas)
                     }
                     binding.rvList.apply {
                         layoutManager = linearLayoutManager
@@ -62,13 +73,35 @@ class ProductFragment : Fragment() {
             }
         }
         viewModel.getProductItems(1,requireContext())
+        binding.rvList.addOnScrollListener(object : EndlessRecyclerViewScrollListener(linearLayoutManager) {
+            override fun onScrolled(view: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(view, dx, dy)
+            }
+
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+            }
+
+            override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView?) {
+                if(!isSearch){
+                    viewModel.getProductItems(page+1, requireContext())
+                }else{
+                    viewModel.searchProduct(keyword,requireContext(),page)
+                }
+            }
+        })
         binding.svSearch.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String): Boolean {
                 // Handle the query submission
-
                 val searchText = query
-                Toast.makeText(requireContext(), "Search query: $query", Toast.LENGTH_SHORT).show()
-                viewModel.searchProduct(searchText,requireContext())
+                if(query.isNotEmpty()){
+                    isSearch=true
+                    page=1
+                    keyword = searchText
+                    viewModel.searchProduct(searchText,requireContext(),page)
+                }else{
+                    isSearch=false
+                }
                 // Perform search or other actions with the search text
                 return false
             }

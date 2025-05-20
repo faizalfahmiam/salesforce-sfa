@@ -2,6 +2,7 @@ package com.sfasm.networking
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.widget.Toast
 import com.google.gson.Gson
 import com.sfasm.base.ResponseHandler
@@ -35,7 +36,6 @@ class SessionExpiredHandler(
 
         val buffer = source?.buffer
         val contentType = responseBody?.contentType()
-
         if (response.code == 401 || response.code == 403) {
             publishSessionExpired()
             return response
@@ -72,8 +72,6 @@ class SessionExpiredHandler(
     private fun publishSessionExpired() {
         SessionManager.clearData(context)
         val intent = Intent(context, LoginActivity::class.java)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
         context.startActivity(intent)
     }
 }

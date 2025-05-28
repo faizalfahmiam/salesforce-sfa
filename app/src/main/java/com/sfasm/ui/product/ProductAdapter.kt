@@ -1,6 +1,7 @@
 package com.sfasm.ui.product
 
 import R2
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
@@ -24,7 +25,11 @@ class ProductAdapter() :
         if (data == null) return
         datas.addAll(data)
     }
-
+    @SuppressLint("NotifyDataSetChanged")
+    fun clearData(){
+        datas.clear()
+        notifyDataSetChanged()
+    }
     var onClick: OnItemClickListener? = null
 
     fun setOnItemClickLitener(mOnItemClickListener: OnItemClickListener) {
@@ -58,7 +63,6 @@ class ProductAdapter() :
         val product = datas[position]
         val cont = holder.itemView.context
         holder.namaProduk.text = product.name.toString()
-        holder.stok.text = product.qtyOnHand.toString()
         holder.ivNext.setOnClickListener {
             val intent = Intent(cont, DetailProductActivity::class.java)
             intent.putExtra("brandid", product.systemid)

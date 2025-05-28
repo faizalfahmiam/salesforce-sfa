@@ -98,6 +98,8 @@ class ProductFragment : Fragment() {
                     isSearch=true
                     page=1
                     keyword = searchText
+                    datas.clear()
+                    ProductAdapter.clearData()
                     viewModel.searchProduct(searchText,requireContext(),page)
                 }else{
                     isSearch=false
@@ -111,6 +113,13 @@ class ProductFragment : Fragment() {
                 return true
             }
         })
+        binding.svSearch.setOnCloseListener {
+            page = 1
+            datas.clear()
+            ProductAdapter.clearData()
+            viewModel.getProductItems(page, requireContext())
+            false
+        }
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE

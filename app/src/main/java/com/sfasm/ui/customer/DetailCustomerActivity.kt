@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.databinding.ActivityDetailCustomerBinding
@@ -17,6 +18,9 @@ import com.sfasm.ui.home.HomeActivity
 import com.sfasm.ui.product.ProductViewModel
 import com.sfasm.ui.salesorder.AddOrderActivity
 import com.sfasm.ui.salesorder.InputProductSoActivity
+import com.sfasm.ui.visit.VisitCustomerActivity
+import com.sfasm.utils.ConfirmationDialog
+import com.sfasm.utils.ConfirmationDialogVisit
 import com.sfasm.utils.SessionManager
 
 class DetailCustomerActivity : AppCompatActivity() {
@@ -61,6 +65,19 @@ class DetailCustomerActivity : AppCompatActivity() {
         binding.btnToCart.setOnClickListener {
             val intent = Intent(this, AddOrderActivity::class.java)
             startActivity(intent)
+        }
+        binding.btnSaveVisit.setOnClickListener {
+            val dialog = ConfirmationDialogVisit(
+                context = this,
+                title = "Ambil Foto Selfie anda?",
+                onYesClicked = {
+                    Toast.makeText(this, "Kunjungan disimpan", Toast.LENGTH_SHORT).show()
+                },
+                onNoClicked = {
+
+                }
+            )
+            dialog.show()
         }
     }
 

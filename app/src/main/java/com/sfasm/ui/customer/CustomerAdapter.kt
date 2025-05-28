@@ -1,6 +1,7 @@
 package com.sfasm.ui.customer
 
 import R2
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
@@ -80,7 +81,11 @@ class CustomerAdapter(  private val listener: CustomerClickListener<Customer>) :
         return if (s.isNullOrEmpty()) false else s.all { Character.isDigit(it) }
     }
 
-
+    @SuppressLint("NotifyDataSetChanged")
+    fun clearData(){
+        datas.clear()
+        notifyDataSetChanged()
+    }
     interface OnItemClickListener {
         fun onItemClick(view: View, position: Int, dataTerpilih: Product)
     }

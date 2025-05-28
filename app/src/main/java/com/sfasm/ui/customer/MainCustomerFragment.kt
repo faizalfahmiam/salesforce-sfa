@@ -86,6 +86,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                     isSearch=true
                     pageHome=1
                     keyword = searchText
+                    CustomerAdapter.clearData()
                     viewModel.searchProduct(searchText,requireContext(),pageHome)
                 }else{
                     isSearch=false
@@ -130,20 +131,23 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
     }
 
     override fun onItemClick(position: Int, item: Customer) {
-        val dialog = ConfirmationDialog(
-            context = requireContext(),
-            title = "Apakah Anda yakin akan kunjungan?",
-            onYesClicked = {
-                // Aksi jika tombol "Ya" ditekan
-                val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
-                intent.putExtra("brandid", item.systemid)
-                startActivity(intent)
-            },
-            onNoClicked = {
-                // Aksi jika tombol "Tidak" ditekan
-            }
-        )
-        dialog.show()
+//        val dialog = ConfirmationDialog(
+//            context = requireContext(),
+//            title = "Apakah Anda yakin akan kunjungan?",
+//            onYesClicked = {
+//                // Aksi jika tombol "Ya" ditekan
+//                val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
+//                intent.putExtra("brandid", item.systemid)
+//                startActivity(intent)
+//            },
+//            onNoClicked = {
+//                // Aksi jika tombol "Tidak" ditekan
+//            }
+//        )
+//        dialog.show()
+        val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
+        intent.putExtra("brandid", item.systemid)
+        startActivity(intent)
     }
 
     override fun onItemLongClick(position: Int, item: Customer) {

@@ -41,8 +41,8 @@ class CustomerFragment : Fragment() {
 
     private fun initViewModel() {
         val adapter = ViewPagerAdapter(childFragmentManager)
-        adapter.addFragment(MainCustomerFragment(), "Main Customer")
-        adapter.addFragment(NewCustomerFragment(), "New Customer")
+        adapter.addFragment(MainCustomerFragment(), "Customer")
+        adapter.addFragment(NewCustomerFragment(), "Customer baru")
         binding.viewPager.adapter = adapter
         binding.tabs.setupWithViewPager( binding.viewPager)
     }

@@ -118,5 +118,17 @@ data class NewCustomerRequest (
 
     @SerializedName("memo")
     @Expose
-    var memo: String? = null
+    var memo: String? = null,
+    @SerializedName("category_id")
+    @Expose
+    var category_id: String? = null,
+    @SerializedName("street")
+    @Expose
+    var street: String? = null,
+    @SerializedName("longitude")
+    @Expose
+    var longitude: Double? = null,
+    @SerializedName("latitude")
+    @Expose
+    var latitude: Double? = null
 )

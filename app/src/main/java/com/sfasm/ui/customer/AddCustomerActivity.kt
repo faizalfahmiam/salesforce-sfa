@@ -3,19 +3,17 @@ package com.sfasm.ui.customer
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NO_HISTORY
 import android.os.Bundle
-import android.util.Log
 import android.view.View
+import android.widget.AdapterView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.NewCustomerRequest
+import com.sfasm.data.remote.response.CustomerCategory
 import com.sfasm.data.remote.response.LoginResponse
-import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.databinding.ActivityAddCustomerBinding
-import com.sfasm.databinding.ActivityDetailProductBinding
 import com.sfasm.ui.home.HomeActivity
-import com.sfasm.ui.product.ProductViewModel
 import com.sfasm.utils.SessionManager
 
 class AddCustomerActivity : AppCompatActivity() {
@@ -27,7 +25,41 @@ class AddCustomerActivity : AppCompatActivity() {
         binding = ActivityAddCustomerBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+        viewModel.customerCategory.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                    showLoading()
+                }
 
+                is BaseResponse.Success -> {
+                    stopLoading()
+                    val dataCategory = it.data
+                    dataCategory?.data.let { prod ->
+                        val adapter = CustomerCategorySpinnerAdapter(this, prod)
+                        binding.spCategory.adapter = adapter
+                        // Handle item selection
+                        binding.spCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                                val selectedItem = prod!![position]
+                                // Show a toast message with the selected item's name
+                                Toast.makeText(this@AddCustomerActivity, "Selected: ${selectedItem.name}", Toast.LENGTH_SHORT).show()
+                            }
+
+                            override fun onNothingSelected(parent: AdapterView<*>?) {
+                                // Handle case when nothing is selected if needed
+                            }
+                        }
+                    }
+                }
+
+                is BaseResponse.Error -> {
+                    stopLoading()
+                }
+                else -> {
+                    stopLoading()
+                }
+            }
+        }
         viewModel.messageResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
@@ -50,6 +82,7 @@ class AddCustomerActivity : AppCompatActivity() {
                 }
             }
         }
+        viewModel.getCategoryCustomers(this)
         binding.btnBack.setOnClickListener {
                 onBackPressed()
             }
@@ -58,6 +91,7 @@ class AddCustomerActivity : AppCompatActivity() {
             val taxId = binding.etNpwp.text.toString().trim()
             val phone = binding.etContactPerson.text.toString().trim()
             val email = binding.etEmail.text.toString().trim()
+            val street = binding.etAddress.text.toString().trim()
             val checkIsExists = true
             if(name.isNotEmpty()&&phone.isNotEmpty()){
                 val param = NewCustomerRequest(
@@ -67,7 +101,8 @@ class AddCustomerActivity : AppCompatActivity() {
                     email = email,
                     checkIsExists = checkIsExists,
                     isVendor = "true",
-                    isCustomer = "true"
+                    isCustomer = "true",
+                    street = street
                 )
 
                 viewModel.addNewCustomer(param,this)

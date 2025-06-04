@@ -6,6 +6,8 @@ import androidx.lifecycle.*
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.response.CustomerCategory
+import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.NewCustomerResponse
@@ -20,8 +22,8 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
     private val customerRepo = CustomerRepository()
     val customerResult: MutableLiveData<BaseResponse<CustomerResponse>> = MutableLiveData()
     val DetailCustomerResult: MutableLiveData<BaseResponse<DetailProduct>> = MutableLiveData()
-
     val messageResult: MutableLiveData<BaseResponse<NewCustomerResponse>> = MutableLiveData()
+    val customerCategory: MutableLiveData<BaseResponse<CustomerCategoryResponse>> = MutableLiveData()
     fun getCustomers(page:Int,context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -51,6 +53,22 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
 
             } catch (ex: Exception) {
                 customerResult.value = BaseResponse.Error(ex.message)
+            }
+        }
+    }
+    fun getCategoryCustomers(context: Context) {
+        customerCategory.value = BaseResponse.Loading()
+        viewModelScope.launch {
+            try {
+                val response = customerRepo.getCateoryCustomer(context)
+                if (response?.code() == 200) {
+                    customerCategory.value = BaseResponse.Success(response.body())
+                } else {
+                    customerCategory.value = BaseResponse.Error(response?.message())
+                }
+
+            } catch (ex: Exception) {
+                customerCategory.value = BaseResponse.Error(ex.message)
             }
         }
     }

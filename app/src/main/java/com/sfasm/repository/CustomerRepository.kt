@@ -5,6 +5,8 @@ import com.sfasm.data.remote.methods.CustomerApi
 import com.sfasm.data.remote.methods.ProductApi
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.response.CustomerCategory
+import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.NewCustomerResponse
@@ -22,6 +24,10 @@ class CustomerRepository {
     suspend fun getNewCustomer(page:Int,context: Context): Response<CustomerResponse>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getNewCustomers(token,page,PK_SIZE)
+    }
+    suspend fun getCateoryCustomer(context: Context): Response<CustomerCategoryResponse>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.getCategoryCustomers(token)
     }
     suspend fun getDetailCustomer(id:String,context: Context): Response<DetailProduct>? {
         val token ="Bearer "+ SessionManager.getToken(context)

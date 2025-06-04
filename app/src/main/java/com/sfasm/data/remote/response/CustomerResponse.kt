@@ -68,4 +68,19 @@ data class Customer (
     var qtyOnHand: Int? = null,
 
     @SerializedName("links")
-    var links: List<Any>? = null)
+    var links: List<Any>? = null
+)
+data class CustomerCategoryResponse (
+    @SerializedName("data")
+    var data: MutableList<CustomerCategory>? = null
+)
+data class CustomerCategory (
+    @SerializedName("systemid")
+    var systemid: String? = null,
+    @SerializedName("name")
+    var name: String? = null,
+    @SerializedName("type")
+    var type: Int? = null,
+    @SerializedName("memo")
+    var memo: String? = null
+)

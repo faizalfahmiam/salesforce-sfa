@@ -4,6 +4,8 @@ import com.sfasm.networking.ApiClient
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.response.CustomerCategory
+import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.LoginResponse
@@ -26,7 +28,7 @@ interface CustomerApi {
     suspend fun getCustomers(@Header("Authorization") token: String,
                             @Query("page") page: Int,
                             @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/contact/customer-proposals")
+    @GET("api-sfa-sm/v1/contact/customer-proposals")
     suspend fun getNewCustomers(@Header("Authorization") token: String,
                              @Query("page") page: Int,
                              @Query("size") limit: Int): Response<CustomerResponse>
@@ -37,14 +39,15 @@ interface CustomerApi {
                                @Query("name") name: String,
                                @Query("page") page: Int,
                                @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/contact/customer-proposals/search")
+    @GET("api-sfa-sm/v1/contact/customer-proposals/search")
     suspend fun searchNewCustomers(@Header("Authorization") token: String,
                                 @Query("name") name: String,
                                 @Query("page") page: Int,
                                 @Query("size") limit: Int): Response<CustomerResponse>
-    @POST("api-sfa-sm/contact/customer-proposals")
+    @POST("api-sfa-sm/v1/contact/customer-proposals")
     suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<NewCustomerResponse>
-
+    @GET("api-sfa-sm/v1/contact/categories/get-select?type=1")
+    suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<CustomerCategoryResponse>
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

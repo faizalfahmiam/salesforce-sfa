@@ -3,9 +3,11 @@ package com.sfasm.repository
 import android.content.Context
 import com.sfasm.data.remote.methods.CustomerApi
 import com.sfasm.data.remote.methods.ProductApi
+import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
+import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.data.remote.response.ProductResponse
 import com.sfasm.utils.Constant.PK_SIZE
 import com.sfasm.utils.SessionManager
@@ -17,6 +19,10 @@ class CustomerRepository {
        val token ="Bearer "+ SessionManager.getToken(context)
       return  CustomerApi.getApi()?.getCustomers(token,page,PK_SIZE)
     }
+    suspend fun getNewCustomer(page:Int,context: Context): Response<CustomerResponse>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.getNewCustomers(token,page,PK_SIZE)
+    }
     suspend fun getDetailCustomer(id:String,context: Context): Response<DetailProduct>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getDetailCustomer(token,id)
@@ -24,5 +30,13 @@ class CustomerRepository {
     suspend fun searchCustomer(page:Int,context: Context,param:ProductRequest): Response<CustomerResponse>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.searchCustomers(token,param.name?:"",page,PK_SIZE)
+    }
+    suspend fun searchNewCustomer(page:Int,context: Context,param:ProductRequest): Response<CustomerResponse>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.searchNewCustomers(token,param.name?:"",page,PK_SIZE)
+    }
+    suspend fun addNewCustomer(context: Context,param:NewCustomerRequest): Response<NewCustomerResponse>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.addNewCustomer(token,param)
     }
 }

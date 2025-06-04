@@ -77,7 +77,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
                 }
             }
         }
-       // viewModel.getCustomers(1,requireContext())
+        viewModel.getNewCustomers(pageHome,requireContext())
         binding.svSearch.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String): Boolean {
                 val searchText = query
@@ -85,7 +85,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
                     isSearch=true
                     pageHome=1
                     keyword = searchText
-                    viewModel.searchProduct(searchText,requireContext(),pageHome)
+                    viewModel.searchNewCustomer(searchText,requireContext(),pageHome)
                 }else{
                     isSearch=false
                 }
@@ -108,10 +108,10 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
             override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView?) {
                 if(!isSearch){
-                    viewModel.getCustomers(pageHome+1, requireContext())
+                    viewModel.getNewCustomers(pageHome+1, requireContext())
                 }else{
                     pageHome=1
-                    viewModel.searchProduct(keyword,requireContext(),pageHome)
+                    viewModel.searchNewCustomer(keyword,requireContext(),pageHome)
                 }
             }
         })
@@ -133,7 +133,9 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
     }
 
     override fun onItemClick(position: Int, item: Customer) {
-        TODO("Not yet implemented")
+        val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
+        intent.putExtra("brandid", item.systemid)
+        startActivity(intent)
     }
 
     override fun onItemLongClick(position: Int, item: Customer) {

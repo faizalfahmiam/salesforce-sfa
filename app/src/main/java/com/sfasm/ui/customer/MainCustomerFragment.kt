@@ -78,7 +78,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                 }
             }
         }
-        viewModel.getCustomers(1,requireContext())
+        viewModel.getCustomers(pageHome,requireContext())
         binding.svSearch.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String): Boolean {
                 val searchText = query
@@ -87,7 +87,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                     pageHome=1
                     keyword = searchText
                     CustomerAdapter.clearData()
-                    viewModel.searchProduct(searchText,requireContext(),pageHome)
+                    viewModel.searchCustomer(searchText,requireContext(),pageHome)
                 }else{
                     isSearch=false
                 }
@@ -113,7 +113,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                     viewModel.getCustomers(pageHome+1, requireContext())
                 }else{
                     pageHome=1
-                    viewModel.searchProduct(keyword,requireContext(),pageHome)
+                    viewModel.searchCustomer(keyword,requireContext(),pageHome)
                 }
             }
         })

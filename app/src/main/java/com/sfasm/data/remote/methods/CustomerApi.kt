@@ -2,10 +2,12 @@ package com.sfasm.data.remote.methods
 
 import com.sfasm.networking.ApiClient
 import com.sfasm.data.api.request.LoginRequest
+import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.LoginResponse
+import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
 import retrofit2.Response
@@ -24,6 +26,10 @@ interface CustomerApi {
     suspend fun getCustomers(@Header("Authorization") token: String,
                             @Query("page") page: Int,
                             @Query("size") limit: Int): Response<CustomerResponse>
+    @GET("api-sfa-sm/contact/customer-proposals")
+    suspend fun getNewCustomers(@Header("Authorization") token: String,
+                             @Query("page") page: Int,
+                             @Query("size") limit: Int): Response<CustomerResponse>
     @GET("api-sfa-sm/contact/customers/{id}")
     suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
     @GET("api-sfa-sm/contact/customers/search")
@@ -31,6 +37,14 @@ interface CustomerApi {
                                @Query("name") name: String,
                                @Query("page") page: Int,
                                @Query("size") limit: Int): Response<CustomerResponse>
+    @GET("api-sfa-sm/contact/customer-proposals/search")
+    suspend fun searchNewCustomers(@Header("Authorization") token: String,
+                                @Query("name") name: String,
+                                @Query("page") page: Int,
+                                @Query("size") limit: Int): Response<CustomerResponse>
+    @POST("api-sfa-sm/contact/customer-proposals")
+    suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<NewCustomerResponse>
+
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

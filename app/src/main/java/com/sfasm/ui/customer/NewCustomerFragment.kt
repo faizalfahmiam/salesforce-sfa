@@ -141,4 +141,9 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
     override fun onItemLongClick(position: Int, item: Customer) {
         TODO("Not yet implemented")
     }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getCustomers(pageHome,requireContext())
+    }
 }

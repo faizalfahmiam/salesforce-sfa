@@ -44,7 +44,7 @@ interface CustomerApi {
                                 @Query("name") name: String,
                                 @Query("page") page: Int,
                                 @Query("size") limit: Int): Response<CustomerResponse>
-    @POST("api-sfa-sm/v1/contact/customer-proposals")
+    @POST("api-sfa-sm/v1/customer-proposal")
     suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<NewCustomerResponse>
     @GET("api-sfa-sm/v1/contact/categories/get-select?type=1")
     suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<CustomerCategoryResponse>

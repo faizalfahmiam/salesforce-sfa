@@ -1,5 +1,6 @@
 package com.sfasm.ui.customer
 
+import R2.id.spinner
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NO_HISTORY
 import android.os.Bundle
@@ -16,10 +17,12 @@ import com.sfasm.databinding.ActivityAddCustomerBinding
 import com.sfasm.ui.home.HomeActivity
 import com.sfasm.utils.SessionManager
 
+
 class AddCustomerActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAddCustomerBinding
     private val viewModel by viewModels<CustomerViewModel>()
+    var dataCat= mutableListOf<CustomerCategory>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAddCustomerBinding.inflate(layoutInflater)
@@ -35,20 +38,11 @@ class AddCustomerActivity : AppCompatActivity() {
                     stopLoading()
                     val dataCategory = it.data
                     dataCategory?.data.let { prod ->
-                        val adapter = CustomerCategorySpinnerAdapter(this, prod)
+                        dataCat.addAll(prod!!)
+                        val adapter = CustomerCategorySpinnerAdapter(this, dataCat)
                         binding.spCategory.adapter = adapter
                         // Handle item selection
-                        binding.spCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                                val selectedItem = prod!![position]
-                                // Show a toast message with the selected item's name
-                                Toast.makeText(this@AddCustomerActivity, "Selected: ${selectedItem.name}", Toast.LENGTH_SHORT).show()
-                            }
 
-                            override fun onNothingSelected(parent: AdapterView<*>?) {
-                                // Handle case when nothing is selected if needed
-                            }
-                        }
                     }
                 }
 
@@ -68,17 +62,14 @@ class AddCustomerActivity : AppCompatActivity() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    finish()
                     Toast.makeText(this, it.data.toString(), Toast.LENGTH_SHORT).show()
                 }
 
                 is BaseResponse.Error -> {
                     stopLoading()
-                    finish()
                 }
                 else -> {
                     stopLoading()
-                    finish()
                 }
             }
         }
@@ -86,22 +77,37 @@ class AddCustomerActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener {
                 onBackPressed()
             }
+        var idCategory=""
+        binding.spCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selectedItem = dataCat!![position]
+                idCategory= selectedItem.systemid!!
+                // Show a toast message with the selected item's name
+                Toast.makeText(this@AddCustomerActivity, "Selected: ${selectedItem.name}", Toast.LENGTH_SHORT).show()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                // Handle case when nothing is selected if needed
+            }
+        }
         binding.btnSaveCustomer.setOnClickListener {
             val name = binding.etCustomerName.text.toString().trim()
             val taxId = binding.etNpwp.text.toString().trim()
             val phone = binding.etContactPerson.text.toString().trim()
             val email = binding.etEmail.text.toString().trim()
             val street = binding.etAddress.text.toString().trim()
-            val checkIsExists = true
             if(name.isNotEmpty()&&phone.isNotEmpty()){
                 val param = NewCustomerRequest(
                     name = name,
                     taxId = taxId,
                     phone = phone,
                     email = email,
-                    checkIsExists = checkIsExists,
                     isVendor = "true",
                     isCustomer = "true",
+                    category_id=idCategory,
+                    longitude=0.0,
+                    latitude=0.0,
+                    memo="",
                     street = street
                 )
 

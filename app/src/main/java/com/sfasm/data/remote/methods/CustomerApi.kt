@@ -28,18 +28,20 @@ interface CustomerApi {
     suspend fun getCustomers(@Header("Authorization") token: String,
                             @Query("page") page: Int,
                             @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/v1/contact/customer-proposals")
+    @GET("api-sfa-sm/v1/customer-proposal")
     suspend fun getNewCustomers(@Header("Authorization") token: String,
                              @Query("page") page: Int,
                              @Query("size") limit: Int): Response<CustomerResponse>
     @GET("api-sfa-sm/contact/customers/{id}")
     suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
+    @GET("api-sfa-sm/v1/customer-proposal/{id}")
+    suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
     @GET("api-sfa-sm/contact/customers/search")
     suspend fun searchCustomers(@Header("Authorization") token: String,
                                @Query("name") name: String,
                                @Query("page") page: Int,
                                @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/v1/contact/customer-proposals/search")
+    @GET("api-sfa-sm/v1/customer-proposals/search")
     suspend fun searchNewCustomers(@Header("Authorization") token: String,
                                 @Query("name") name: String,
                                 @Query("page") page: Int,

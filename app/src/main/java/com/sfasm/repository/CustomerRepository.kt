@@ -33,6 +33,10 @@ class CustomerRepository {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getDetailCustomer(token,id)
     }
+    suspend fun getDetailNewCustomer(id:String,context: Context): Response<DetailProduct>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.getDetailNewCustomer(token,id)
+    }
     suspend fun searchCustomer(page:Int,context: Context,param:ProductRequest): Response<CustomerResponse>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.searchCustomers(token,param.name?:"",page,PK_SIZE)

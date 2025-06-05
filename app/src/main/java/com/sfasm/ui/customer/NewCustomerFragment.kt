@@ -135,6 +135,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
     override fun onItemClick(position: Int, item: Customer) {
         val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
         intent.putExtra("brandid", item.systemid)
+        intent.putExtra("status", "2")
         startActivity(intent)
     }
 
@@ -144,6 +145,6 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
     override fun onResume() {
         super.onResume()
-        viewModel.getCustomers(pageHome,requireContext())
+        viewModel.getNewCustomers(pageHome,requireContext())
     }
 }

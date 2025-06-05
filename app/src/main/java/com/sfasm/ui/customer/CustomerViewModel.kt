@@ -88,6 +88,22 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
             }
         }
     }
+    fun getDetailNewCustomer(id:String,context: Context) {
+        DetailCustomerResult.value = BaseResponse.Loading()
+        viewModelScope.launch {
+            try {
+                val response = customerRepo.getDetailNewCustomer(id,context)
+                if (response?.code() == 200) {
+                    DetailCustomerResult.value = BaseResponse.Success(response.body())
+                } else {
+                    DetailCustomerResult.value = BaseResponse.Error(response?.message())
+                }
+
+            } catch (ex: Exception) {
+                DetailCustomerResult.value = BaseResponse.Error(ex.message)
+            }
+        }
+    }
     fun searchCustomer(key:String,context: Context,page: Int) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -131,7 +147,7 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             try {
                 val response = customerRepo.addNewCustomer(context,param)
-                if (response?.code() == 200) {
+                if (response?.code() == 201) {
                     messageResult.value = BaseResponse.Success(response.body())
                 } else {
                     messageResult.value = BaseResponse.Error(response?.message())

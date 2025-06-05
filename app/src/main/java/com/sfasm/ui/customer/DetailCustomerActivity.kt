@@ -60,8 +60,13 @@ class DetailCustomerActivity : AppCompatActivity() {
         }
         val intent = intent
         val brandid = intent.getStringExtra("brandid")
+        val statusconsumen = intent.getStringExtra("status")
         Log.e("brandId=","$brandid")
-        viewModel.getDetailCustomer(brandid ?: "0", this)
+        if(statusconsumen=="1"){
+            viewModel.getDetailCustomer(brandid ?: "0", this)
+        }else{
+            viewModel.getDetailNewCustomer(brandid ?: "0", this)
+        }
         binding.btnToCart.setOnClickListener {
             val intent = Intent(this, AddOrderActivity::class.java)
             startActivity(intent)

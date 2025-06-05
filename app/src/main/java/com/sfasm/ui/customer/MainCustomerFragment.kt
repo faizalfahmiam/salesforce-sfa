@@ -147,6 +147,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
 //        dialog.show()
         val intent = Intent(requireContext(), DetailCustomerActivity::class.java)
         intent.putExtra("brandid", item.systemid)
+        intent.putExtra("status", "1")
         startActivity(intent)
     }
 

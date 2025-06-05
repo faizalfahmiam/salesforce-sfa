@@ -63,6 +63,7 @@ class AddCustomerActivity : AppCompatActivity() {
                 is BaseResponse.Success -> {
                     stopLoading()
                     Toast.makeText(this, it.data.toString(), Toast.LENGTH_SHORT).show()
+                    onBackPressed()
                 }
 
                 is BaseResponse.Error -> {

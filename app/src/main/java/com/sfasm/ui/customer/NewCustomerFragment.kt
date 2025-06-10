@@ -50,7 +50,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
     private fun initViewModel() {
         initAdapter()
-        viewModel.customerResult.observe(this) {
+        viewModel.NewCustomerResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
                     showLoading()
@@ -58,8 +58,8 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data
-                    datap?.data.let { prod ->
+                    val datap = it.data?.data?.content
+                    datap?.let { prod ->
                         CustomerAdapter.setData(prod)
                     }
                     binding.rvList.apply {

@@ -3,14 +3,17 @@ package com.sfasm.ui.customer
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.*
+import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.CustomerCategory
 import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
+import com.sfasm.data.remote.response.DetailCustomer
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.NewCustomerResponse
+import com.sfasm.data.remote.response.NewCustomersResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
 import com.sfasm.repository.CustomerRepository
@@ -24,6 +27,8 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
     val DetailCustomerResult: MutableLiveData<BaseResponse<DetailProduct>> = MutableLiveData()
     val messageResult: MutableLiveData<BaseResponse<NewCustomerResponse>> = MutableLiveData()
     val customerCategory: MutableLiveData<BaseResponse<CustomerCategoryResponse>> = MutableLiveData()
+    val NewCustomerResult: MutableLiveData<BaseResponse<BaseModel<NewCustomersResponse>>> = MutableLiveData()
+    val DetailNewCustomerResult: MutableLiveData<BaseResponse<BaseModel<DetailCustomer>>> = MutableLiveData()
     fun getCustomers(page:Int,context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -41,18 +46,18 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
         }
     }
     fun getNewCustomers(page:Int,context: Context) {
-        customerResult.value = BaseResponse.Loading()
+        NewCustomerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
                 val response = customerRepo.getNewCustomer(page,context)
                 if (response?.code() == 200) {
-                    customerResult.value = BaseResponse.Success(response.body())
+                    NewCustomerResult.value = BaseResponse.Success(response.body())
                 } else {
-                    customerResult.value = BaseResponse.Error(response?.message())
+                    NewCustomerResult.value = BaseResponse.Error(response?.message())
                 }
 
             } catch (ex: Exception) {
-                customerResult.value = BaseResponse.Error(ex.message)
+                NewCustomerResult.value = BaseResponse.Error(ex.message)
             }
         }
     }
@@ -89,18 +94,18 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
         }
     }
     fun getDetailNewCustomer(id:String,context: Context) {
-        DetailCustomerResult.value = BaseResponse.Loading()
+        DetailNewCustomerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
                 val response = customerRepo.getDetailNewCustomer(id,context)
                 if (response?.code() == 200) {
-                    DetailCustomerResult.value = BaseResponse.Success(response.body())
+                    DetailNewCustomerResult.value = BaseResponse.Success(response.body())
                 } else {
-                    DetailCustomerResult.value = BaseResponse.Error(response?.message())
+                    DetailNewCustomerResult.value = BaseResponse.Error(response?.message())
                 }
 
             } catch (ex: Exception) {
-                DetailCustomerResult.value = BaseResponse.Error(ex.message)
+                DetailNewCustomerResult.value = BaseResponse.Error(ex.message)
             }
         }
     }

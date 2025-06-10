@@ -1,5 +1,6 @@
 package com.sfasm.data.remote.methods
 
+import com.sfasm.base.BaseModel
 import com.sfasm.networking.ApiClient
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.NewCustomerRequest
@@ -7,9 +8,11 @@ import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.CustomerCategory
 import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
+import com.sfasm.data.remote.response.DetailCustomer
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.data.remote.response.NewCustomerResponse
+import com.sfasm.data.remote.response.NewCustomersResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
 import retrofit2.Response
@@ -31,11 +34,11 @@ interface CustomerApi {
     @GET("api-sfa-sm/v1/customer-proposal")
     suspend fun getNewCustomers(@Header("Authorization") token: String,
                              @Query("page") page: Int,
-                             @Query("size") limit: Int): Response<CustomerResponse>
+                             @Query("size") limit: Int): Response<BaseModel<NewCustomersResponse>>
     @GET("api-sfa-sm/contact/customers/{id}")
     suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
     @GET("api-sfa-sm/v1/customer-proposal/{id}")
-    suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
+    suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
     @GET("api-sfa-sm/contact/customers/search")
     suspend fun searchCustomers(@Header("Authorization") token: String,
                                @Query("name") name: String,

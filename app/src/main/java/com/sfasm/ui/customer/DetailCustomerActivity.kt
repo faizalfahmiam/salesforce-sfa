@@ -58,6 +58,27 @@ class DetailCustomerActivity : AppCompatActivity() {
                 }
             }
         }
+        viewModel.DetailNewCustomerResult.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                    showLoading()
+                }
+
+                is BaseResponse.Success -> {
+                    stopLoading()
+                    val data = it.data?.data
+                    binding.tvCustomerName.text = data?.name
+                    // processLogin(it.data)
+                }
+
+                is BaseResponse.Error -> {
+                    processError(it.msg)
+                }
+                else -> {
+                    stopLoading()
+                }
+            }
+        }
         val intent = intent
         val brandid = intent.getStringExtra("brandid")
         val statusconsumen = intent.getStringExtra("status")

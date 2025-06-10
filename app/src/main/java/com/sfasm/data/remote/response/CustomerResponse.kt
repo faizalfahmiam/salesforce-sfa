@@ -14,7 +14,21 @@ data class CustomerResponse (
     @SerializedName("additional_content")
     var additionalContent: Any? = null,
     @SerializedName("data")
-    var data: MutableList<Customer>? = null
+    var data:  MutableList<Customer>? = null
+)
+data class NewCustomersResponse (
+    @SerializedName("links")
+    var links: Links? = null,
+    @SerializedName("meta")
+    var meta: Meta? = null,
+    @SerializedName("additional_content")
+    var additionalContent: Any? = null,
+    @SerializedName("content")
+    var content: MutableList<Customer>? = null
+)
+data class ContentCustomerResponse (
+    @SerializedName("content")
+    var content: MutableList<Customer>? = null
 )
 data class Customer (
     @SerializedName("systemid")
@@ -83,4 +97,93 @@ data class CustomerCategory (
     var type: Int? = null,
     @SerializedName("memo")
     var memo: String? = null
+)
+data class DetailCustomer (
+    @SerializedName("name")
+    @Expose
+    var name: String? = null,
+
+    @SerializedName("phone")
+    @Expose
+    var phone: String? = null,
+
+    @SerializedName("email")
+    @Expose
+    var email: String? = null,
+
+    @SerializedName("memo")
+    @Expose
+    var memo: String? = null,
+
+    @SerializedName("street")
+    @Expose
+    var street: String? = null,
+
+    @SerializedName("longitude")
+    @Expose
+    var longitude: Double? = null,
+
+    @SerializedName("latitude")
+    @Expose
+    var latitude: Double? = null,
+
+    @SerializedName("systemid")
+    @Expose
+    var systemid: String? = null,
+
+    @SerializedName("tax_id")
+    @Expose
+    var taxId: String? = null,
+
+    @SerializedName("category_id")
+    @Expose
+    var categoryId: String? = null,
+
+    @SerializedName("category_name")
+    @Expose
+    var categoryName: String? = null,
+
+    @SerializedName("contact_person_first_name")
+    @Expose
+    var contactPersonFirstName: Any? = null,
+
+    @SerializedName("contact_person_last_name")
+    @Expose
+    var contactPersonLastName: Any? = null,
+
+    @SerializedName("contact_person_phone")
+    @Expose
+    var contactPersonPhone: Any? = null,
+
+    @SerializedName("input_by_employee_id")
+    @Expose
+    var inputByEmployeeId: String? = null,
+
+    @SerializedName("input_by_employee_first_name")
+    @Expose
+    var inputByEmployeeFirstName: String? = null,
+
+    @SerializedName("input_by_employee_middle_name")
+    @Expose
+    var inputByEmployeeMiddleName: Any? = null,
+
+    @SerializedName("input_by_employee_last_name")
+    @Expose
+    var inputByEmployeeLastName: Any? = null,
+
+    @SerializedName("status_approval")
+    @Expose
+    var statusApproval: Int? = null,
+
+    @SerializedName("status_approval_memo")
+    @Expose
+    var statusApprovalMemo: String? = null,
+
+    @SerializedName("status_void")
+    @Expose
+    var statusVoid: Int? = null,
+
+    @SerializedName("status_void_memo")
+    @Expose
+    var statusVoidMemo: String? = null
 )

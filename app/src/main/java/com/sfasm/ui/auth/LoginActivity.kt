@@ -35,7 +35,7 @@ class LoginActivity : AppCompatActivity() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    processLogin(it.data)
+                    processLogin(it.data?.data)
                 }
 
                 is BaseResponse.Error -> {

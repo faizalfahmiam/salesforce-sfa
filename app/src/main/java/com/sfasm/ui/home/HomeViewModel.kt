@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NO_HISTORY
 import androidx.lifecycle.*
+import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.ProductRequest
@@ -21,7 +22,7 @@ import com.sfasm.utils.SessionManager
 import kotlinx.coroutines.launch
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val userRepo = UserRepository()
-    val loginResult: MutableLiveData<BaseResponse<LoginResponse>> = MutableLiveData()
+    val loginResult: MutableLiveData<BaseResponse<BaseModel<LoginResponse>>> = MutableLiveData()
     fun refreshToken(context: Context) {
         loginResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -46,7 +47,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     private val customerRepo = CustomerRepository()
-    val customerResult: MutableLiveData<BaseResponse<CustomerResponse>> = MutableLiveData()
+    val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
     fun getCustomers(page:Int,context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {

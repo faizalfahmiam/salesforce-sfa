@@ -23,10 +23,10 @@ import kotlinx.coroutines.launch
 class CustomerViewModel(application: Application) : AndroidViewModel(application) {
 
     private val customerRepo = CustomerRepository()
-    val customerResult: MutableLiveData<BaseResponse<CustomerResponse>> = MutableLiveData()
-    val DetailCustomerResult: MutableLiveData<BaseResponse<DetailProduct>> = MutableLiveData()
-    val messageResult: MutableLiveData<BaseResponse<NewCustomerResponse>> = MutableLiveData()
-    val customerCategory: MutableLiveData<BaseResponse<CustomerCategoryResponse>> = MutableLiveData()
+    val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
+    val DetailCustomerResult: MutableLiveData<BaseResponse<BaseModel<DetailCustomer>>> = MutableLiveData()
+    val messageResult: MutableLiveData<BaseResponse<BaseModel<NewCustomerResponse>>> = MutableLiveData()
+    val customerCategory: MutableLiveData<BaseResponse<BaseModel<CustomerCategoryResponse>>> = MutableLiveData()
     val NewCustomerResult: MutableLiveData<BaseResponse<BaseModel<NewCustomersResponse>>> = MutableLiveData()
     val DetailNewCustomerResult: MutableLiveData<BaseResponse<BaseModel<DetailCustomer>>> = MutableLiveData()
     fun getCustomers(page:Int,context: Context) {

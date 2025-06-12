@@ -36,7 +36,7 @@ class AddCustomerActivity : AppCompatActivity() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val dataCategory = it.data
+                    val dataCategory = it.data?.data
                     dataCategory?.data.let { prod ->
                         dataCat.addAll(prod!!)
                         val adapter = CustomerCategorySpinnerAdapter(this, dataCat)

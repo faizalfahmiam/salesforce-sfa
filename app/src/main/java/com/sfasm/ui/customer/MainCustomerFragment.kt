@@ -59,7 +59,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data
+                    val datap = it.data?.data
                     datap?.data.let { prod ->
                         CustomerAdapter.setData(prod)
                     }

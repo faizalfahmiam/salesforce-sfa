@@ -13,7 +13,7 @@ data class CustomerResponse (
     var meta: Meta? = null,
     @SerializedName("additional_content")
     var additionalContent: Any? = null,
-    @SerializedName("data")
+    @SerializedName("content")
     var data:  MutableList<Customer>? = null
 )
 data class NewCustomersResponse (

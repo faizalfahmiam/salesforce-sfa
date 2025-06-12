@@ -27,32 +27,32 @@ import retrofit2.http.QueryMap
 
 interface CustomerApi {
 
-    @GET("api-sfa-sm/contact/customers")
+    @GET("api-sfa-android/v1/customers")
     suspend fun getCustomers(@Header("Authorization") token: String,
                             @Query("page") page: Int,
-                            @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/v1/customer-proposal")
+                            @Query("size") limit: Int): Response<BaseModel<CustomerResponse>>
+    @GET("api-sfa-android/v1/customer-proposals")
     suspend fun getNewCustomers(@Header("Authorization") token: String,
                              @Query("page") page: Int,
                              @Query("size") limit: Int): Response<BaseModel<NewCustomersResponse>>
-    @GET("api-sfa-sm/contact/customers/{id}")
-    suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
+    @GET("api-sfa-android/v1/customers/{id}}")
+    suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
     @GET("api-sfa-sm/v1/customer-proposal/{id}")
     suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
-    @GET("api-sfa-sm/contact/customers/search")
+    @GET("api-sfa-android/v1/customers/search")
     suspend fun searchCustomers(@Header("Authorization") token: String,
                                @Query("name") name: String,
                                @Query("page") page: Int,
-                               @Query("size") limit: Int): Response<CustomerResponse>
-    @GET("api-sfa-sm/v1/customer-proposals/search")
+                               @Query("size") limit: Int): Response<BaseModel<CustomerResponse>>
+    @GET("api-sfa-android/v1/customer-proposals/search")
     suspend fun searchNewCustomers(@Header("Authorization") token: String,
                                 @Query("name") name: String,
                                 @Query("page") page: Int,
-                                @Query("size") limit: Int): Response<CustomerResponse>
-    @POST("api-sfa-sm/v1/customer-proposal")
-    suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<NewCustomerResponse>
-    @GET("api-sfa-sm/v1/contact/categories/get-select?type=1")
-    suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<CustomerCategoryResponse>
+                                @Query("size") limit: Int): Response<BaseModel<CustomerResponse>>
+    @POST(" api-sfa-android/v1/customer-proposalsl")
+    suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<BaseModel<NewCustomerResponse>>
+    @GET("api-sfa-android/v1/customer-categories/get-select?type=1")
+    suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<CustomerCategoryResponse>>
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

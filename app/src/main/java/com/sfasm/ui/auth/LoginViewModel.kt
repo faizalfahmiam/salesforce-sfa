@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.*
+import com.sfasm.base.BaseModel
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.response.LoginResponse
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private val userRepo = UserRepository()
-    val loginResult: MutableLiveData<BaseResponse<LoginResponse>> = MutableLiveData()
+    val loginResult: MutableLiveData<BaseResponse<BaseModel<LoginResponse>>> = MutableLiveData()
 
     fun loginUser(username: String, pwd: String) {
         loginResult.value = BaseResponse.Loading()

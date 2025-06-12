@@ -20,7 +20,7 @@ import retrofit2.Response
 
 class CustomerRepository {
 
-   suspend fun getCustomer(page:Int,context: Context): Response<CustomerResponse>? {
+   suspend fun getCustomer(page:Int,context: Context): Response<BaseModel<CustomerResponse>>? {
        val token ="Bearer "+ SessionManager.getToken(context)
       return  CustomerApi.getApi()?.getCustomers(token,page,PK_SIZE)
     }
@@ -28,11 +28,11 @@ class CustomerRepository {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getNewCustomers(token,page,PK_SIZE)
     }
-    suspend fun getCateoryCustomer(context: Context): Response<CustomerCategoryResponse>? {
+    suspend fun getCateoryCustomer(context: Context): Response<BaseModel<CustomerCategoryResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getCategoryCustomers(token)
     }
-    suspend fun getDetailCustomer(id:String,context: Context): Response<DetailProduct>? {
+    suspend fun getDetailCustomer(id:String,context: Context): Response<BaseModel<DetailCustomer>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getDetailCustomer(token,id)
     }
@@ -40,15 +40,15 @@ class CustomerRepository {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getDetailNewCustomer(token,id)
     }
-    suspend fun searchCustomer(page:Int,context: Context,param:ProductRequest): Response<CustomerResponse>? {
+    suspend fun searchCustomer(page:Int,context: Context,param:ProductRequest): Response<BaseModel<CustomerResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.searchCustomers(token,param.name?:"",page,PK_SIZE)
     }
-    suspend fun searchNewCustomer(page:Int,context: Context,param:ProductRequest): Response<CustomerResponse>? {
+    suspend fun searchNewCustomer(page:Int,context: Context,param:ProductRequest): Response<BaseModel<CustomerResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.searchNewCustomers(token,param.name?:"",page,PK_SIZE)
     }
-    suspend fun addNewCustomer(context: Context,param:NewCustomerRequest): Response<NewCustomerResponse>? {
+    suspend fun addNewCustomer(context: Context,param:NewCustomerRequest): Response<BaseModel<NewCustomerResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.addNewCustomer(token,param)
     }

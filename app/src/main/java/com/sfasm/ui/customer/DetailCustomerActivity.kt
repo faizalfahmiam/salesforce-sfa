@@ -45,7 +45,7 @@ class DetailCustomerActivity : AppCompatActivity() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val data = it.data
+                    val data = it.data?.data
                     binding.tvCustomerName.text = data?.name
                    // processLogin(it.data)
                 }

@@ -60,7 +60,7 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
 
                 is BaseResponse.Success -> {
                     //stopLoading()
-                    refreshToken(it.data)
+                    refreshToken(it.data?.data)
                 }
 
                 is BaseResponse.Error -> {
@@ -79,7 +79,7 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data
+                    val datap = it.data?.data
                     datap?.data.let { prod ->
                         CustomerAdapter.setData(prod)
                     }

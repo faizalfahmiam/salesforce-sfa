@@ -35,7 +35,7 @@ class DetailProductActivity : AppCompatActivity() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val data = it.data
+                    val data = it.data?.data
                     binding.tvProductName.text = data?.name
                    // processLogin(it.data)
                 }

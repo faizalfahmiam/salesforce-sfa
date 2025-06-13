@@ -50,7 +50,7 @@ class ProductFragment : Fragment() {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data
+                    val datap = it.data?.data
                     datap?.data.let { prod ->
                         if (prod != null) {
                             datas.addAll(prod)

@@ -19,7 +19,10 @@ import com.sfasm.utils.SessionManager
 import retrofit2.Response
 
 class CustomerRepository {
-
+    suspend fun getCustomerHome(page:Int,context: Context): Response<BaseModel<CustomerResponse>>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.getCustomers(token,page,PK_SIZE)
+    }
    suspend fun getCustomer(page:Int,context: Context): Response<BaseModel<CustomerResponse>>? {
        val token ="Bearer "+ SessionManager.getToken(context)
       return  CustomerApi.getApi()?.getCustomers(token,page,PK_SIZE)

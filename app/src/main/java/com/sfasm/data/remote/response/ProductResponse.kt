@@ -10,7 +10,7 @@ data class ProductResponse (
     var meta: Meta? = null,
     @SerializedName("additional_content")
     var additionalContent: Any? = null,
-    @SerializedName("data")
+    @SerializedName("content")
     var data: MutableList<Product>? = null
 )
 data class Product (

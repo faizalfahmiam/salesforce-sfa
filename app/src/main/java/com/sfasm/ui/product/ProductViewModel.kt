@@ -3,6 +3,7 @@ package com.sfasm.ui.product
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.*
+import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.DetailProduct
@@ -14,8 +15,8 @@ import kotlinx.coroutines.launch
 class ProductViewModel(application: Application) : AndroidViewModel(application) {
 
     private val productRepo = ProductRepository()
-    val productsResult: MutableLiveData<BaseResponse<ProductResponse>> = MutableLiveData()
-    val DetailProductsResult: MutableLiveData<BaseResponse<DetailProduct>> = MutableLiveData()
+    val productsResult: MutableLiveData<BaseResponse<BaseModel<ProductResponse>>> = MutableLiveData()
+    val DetailProductsResult: MutableLiveData<BaseResponse<BaseModel<DetailProduct>>> = MutableLiveData()
 
     fun getProductItems(page:Int,context: Context) {
         productsResult.value = BaseResponse.Loading()

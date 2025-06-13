@@ -1,5 +1,6 @@
 package com.sfasm.data.remote.methods
 
+import com.sfasm.base.BaseModel
 import com.sfasm.networking.ApiClient
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.ProductRequest
@@ -19,17 +20,17 @@ import retrofit2.http.QueryMap
 
 interface ProductApi {
 
-    @GET("api-sfa-sm/cmb/product/items")
+    @GET("api-sfa-android/v1/items")
     suspend fun getProducts(@Header("Authorization") token: String,
                             @Query("page") page: Int,
-                            @Query("size") limit: Int): Response<ProductResponse>
-    @GET("api-sfa-sm/cmb/product/items/{id}")
-    suspend fun getDetailProduct(@Header("Authorization") token: String,@Path("id") id:String): Response<DetailProduct>
-    @GET("api-sfa-sm/cmb/product/items/search")
+                            @Query("size") limit: Int): Response<BaseModel<ProductResponse>>
+    @GET("api-sfa-android/v1/items/{id}")
+    suspend fun getDetailProduct(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailProduct>>
+    @GET("api-sfa-android/v1/items/search")
     suspend fun searchProducts(@Header("Authorization") token: String,
                                @Query("name") name: String,
                                @Query("page") page: Int,
-                               @Query("size") limit: Int): Response<ProductResponse>
+                               @Query("size") limit: Int): Response<BaseModel<ProductResponse>>
     companion object {
         fun getApi(): ProductApi? {
             return ApiClient.client.create(ProductApi::class.java)

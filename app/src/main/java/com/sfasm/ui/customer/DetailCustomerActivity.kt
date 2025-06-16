@@ -68,6 +68,9 @@ class DetailCustomerActivity : AppCompatActivity() {
                     stopLoading()
                     val data = it.data?.data
                     binding.tvCustomerName.text = data?.name
+                    binding.tvCustomerStatusLabel.visibility = View.VISIBLE
+                    binding.tvCustomerStatus.visibility = View.VISIBLE
+                    binding.tvCustomerStatus.text = data?.statusApprovalMemo
                     // processLogin(it.data)
                 }
 

@@ -37,7 +37,7 @@ interface CustomerApi {
                              @Query("size") limit: Int): Response<BaseModel<NewCustomersResponse>>
     @GET("api-sfa-android/v1/customers/{id}}")
     suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
-    @GET("api-sfa-sm/v1/customer-proposal/{id}")
+    @GET("api-sfa-android/v1/customer-proposals/{id}")
     suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
     @GET("api-sfa-android/v1/customers/search")
     suspend fun searchCustomers(@Header("Authorization") token: String,
@@ -49,10 +49,13 @@ interface CustomerApi {
                                 @Query("name") name: String,
                                 @Query("page") page: Int,
                                 @Query("size") limit: Int): Response<BaseModel<CustomerResponse>>
-    @POST(" api-sfa-android/v1/customer-proposalsl")
+    @POST(" api-sfa-android/v1/customer-proposals")
     suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<BaseModel<NewCustomerResponse>>
     @GET("api-sfa-android/v1/customer-categories/get-select?type=1")
     suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<CustomerCategoryResponse>>
+
+    @GET("api-sfa-android/v1/customer-assignments/visit-date/{date}")
+    suspend fun getCustomersHome(@Header("Authorization") token: String,@Path("date") date:String): Response<BaseModel<CustomerResponse>>
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

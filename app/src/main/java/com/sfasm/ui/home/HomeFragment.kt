@@ -1,6 +1,7 @@
 package com.sfasm.ui.home
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -23,6 +24,8 @@ import com.sfasm.ui.product.ProductViewModel
 import com.sfasm.ui.visit.VisitCustomerActivity
 import com.sfasm.utils.ConfirmationDialog
 import com.sfasm.utils.SessionManager
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
 
@@ -47,7 +50,14 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
         super.onViewCreated(view, savedInstanceState)
         initViewModel()
         viewModel.refreshToken(requireContext())
-        viewModel.getCustomers(1,requireContext())
+        val currentDateTime = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            LocalDateTime.now()
+        } else {
+            TODO("VERSION.SDK_INT < O")
+        }
+        val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+        val formattedDateTime = currentDateTime.format(formatter)
+        viewModel.getCustomers(formattedDateTime,requireContext())
     }
 
     private fun initViewModel() {

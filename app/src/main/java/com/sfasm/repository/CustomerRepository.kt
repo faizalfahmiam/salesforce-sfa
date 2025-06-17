@@ -31,7 +31,7 @@ class CustomerRepository {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getNewCustomers(token,page,PK_SIZE)
     }
-    suspend fun getCateoryCustomer(context: Context): Response<BaseModel<CustomerCategoryResponse>>? {
+    suspend fun getCateoryCustomer(context: Context): Response<BaseModel<MutableList<CustomerCategory>>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getCategoryCustomers(token)
     }

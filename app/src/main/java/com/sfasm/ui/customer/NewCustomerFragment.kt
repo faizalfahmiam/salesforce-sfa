@@ -128,7 +128,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
         binding.pbLoading.visibility = View.GONE
     }
     fun initAdapter() {
-        CustomerAdapter = CustomerAdapter (this)
+        CustomerAdapter = CustomerAdapter (this,2)
         linearLayoutManager = LinearLayoutManager(context)
     }
 

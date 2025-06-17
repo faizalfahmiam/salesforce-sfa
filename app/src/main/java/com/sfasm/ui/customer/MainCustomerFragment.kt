@@ -90,12 +90,20 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                     viewModel.searchCustomer(searchText,requireContext(),pageHome)
                 }else{
                     isSearch=false
+                    pageHome=1
+                    CustomerAdapter.clearData()
+                    viewModel.getCustomers(pageHome,requireContext())
                 }
                 return false
             }
 
             override fun onQueryTextChange(newText: String): Boolean {
                 // Update suggestions or perform filtering based on the new text
+                if(newText.isEmpty()&&isSearch){
+                    isSearch=false
+                    pageHome=1
+                    viewModel.getCustomers(pageHome,requireContext())
+                }
                 return true
             }
         })
@@ -112,8 +120,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
                 if(!isSearch){
                     viewModel.getCustomers(pageHome+1, requireContext())
                 }else{
-                    pageHome=1
-                    viewModel.searchCustomer(keyword,requireContext(),pageHome)
+                    viewModel.searchCustomer(keyword,requireContext(),pageHome+1)
                 }
             }
         })
@@ -126,7 +133,7 @@ class MainCustomerFragment : Fragment(),CustomerClickListener<Customer> {
         binding.pbLoading.visibility = View.GONE
     }
     fun initAdapter() {
-        CustomerAdapter = CustomerAdapter (this)
+        CustomerAdapter = CustomerAdapter (this,1)
         linearLayoutManager = LinearLayoutManager(context)
     }
 

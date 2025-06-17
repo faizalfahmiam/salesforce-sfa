@@ -80,6 +80,13 @@ data class Customer (
 
     @SerializedName("qty_on_hand")
     var qtyOnHand: Int? = null,
+    @SerializedName("status_approval")
+    @Expose
+    var statusApproval: Int? = null,
+
+    @SerializedName("status_approval_memo")
+    @Expose
+    var statusApprovalMemo: String? = null,
 
     @SerializedName("links")
     var links: List<Any>? = null

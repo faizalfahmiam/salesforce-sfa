@@ -19,11 +19,12 @@ interface CustomerClickListener<Customer> {
     fun onItemClick(position: Int, item: Customer)
     fun onItemLongClick(position: Int, item: Customer)
 }
-class CustomerAdapter(  private val listener: CustomerClickListener<Customer>) :
+class CustomerAdapter(  private val listener: CustomerClickListener<Customer>,status:Int) :
         RecyclerView.Adapter<CustomerAdapter.SingleViewHolder>() {
 
     private var selected = -1
     var row_index=0
+    val statusFrom = status
     private var datas = ArrayList<Customer>()
     fun setData(data: List<Customer>?) {
         if (data == null) return
@@ -63,7 +64,11 @@ class CustomerAdapter(  private val listener: CustomerClickListener<Customer>) :
         val product = datas[position]
         val cont = holder.itemView.context
         holder.namaProduk.text = product.name.toString()
-        holder.stok.text = product.phone.toString()
+        if(statusFrom==1){
+            holder.stok.text = product.phone.toString()
+        }else{
+            holder.stok.text = product.statusApprovalMemo.toString()
+        }
         holder.ivNext.setOnClickListener {
 //            val intent = Intent(cont, DetailProductActivity::class.java)
 //            intent.putExtra("brandid", product.systemid)

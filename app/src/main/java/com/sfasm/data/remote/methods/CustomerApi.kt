@@ -35,7 +35,7 @@ interface CustomerApi {
     suspend fun getNewCustomers(@Header("Authorization") token: String,
                              @Query("page") page: Int,
                              @Query("size") limit: Int): Response<BaseModel<NewCustomersResponse>>
-    @GET("api-sfa-android/v1/customers/{id}}")
+    @GET("api-sfa-android/v1/customers/{id}")
     suspend fun getDetailCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
     @GET("api-sfa-android/v1/customer-proposals/{id}")
     suspend fun getDetailNewCustomer(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCustomer>>
@@ -52,7 +52,7 @@ interface CustomerApi {
     @POST(" api-sfa-android/v1/customer-proposals")
     suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<BaseModel<NewCustomerResponse>>
     @GET("api-sfa-android/v1/customer-categories/get-select?type=1")
-    suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<CustomerCategoryResponse>>
+    suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<MutableList<CustomerCategory>>>
 
     @GET("api-sfa-android/v1/customer-assignments/visit-date/{date}")
     suspend fun getCustomersHome(@Header("Authorization") token: String,@Path("date") date:String): Response<BaseModel<CustomerResponse>>

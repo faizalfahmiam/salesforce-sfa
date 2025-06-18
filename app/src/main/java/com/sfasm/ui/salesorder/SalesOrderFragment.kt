@@ -36,7 +36,7 @@ class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViewModel()
-        viewModel.getCustomers(1,requireContext())
+       // viewModel.getCustomers(1,requireContext())
     }
 
     private fun initViewModel() {

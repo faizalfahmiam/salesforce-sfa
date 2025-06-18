@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.SearchView
 import android.widget.Toast
 import androidx.fragment.app.viewModels
@@ -50,6 +51,12 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
     private fun initViewModel() {
         initAdapter()
+        // Data for the Spinner
+        val items = listOf("PILIH STATUS","APPROVED", "NOT APPROVED", "CANCELLED")
+        val sadapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, items)
+        sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spFilter.adapter = sadapter
+        val status= binding.spFilter.selectedItemPosition
         viewModel.NewCustomerResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
@@ -98,13 +105,6 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
             }
         })
         binding.rvList.addOnScrollListener(object : EndlessRecyclerViewScrollListener(linearLayoutManager) {
-            override fun onScrolled(view: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(view, dx, dy)
-            }
-
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                super.onScrollStateChanged(recyclerView, newState)
-            }
 
             override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView?) {
                 if(!isSearch){
@@ -119,6 +119,7 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
             val intent = Intent(requireContext(), AddCustomerActivity::class.java)
             startActivity(intent)
         }
+
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE

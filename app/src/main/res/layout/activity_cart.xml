@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:paddingStart="24dp"
     android:paddingEnd="24dp"
-    android:background="@drawable/bg_grad"
+    android:background="@color/white"
     tools:context=".ui.cart.CartActivity">
 
     <!-- Back Button -->

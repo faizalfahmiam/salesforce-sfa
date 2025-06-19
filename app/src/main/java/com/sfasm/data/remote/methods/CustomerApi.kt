@@ -10,6 +10,7 @@ import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailCustomer
 import com.sfasm.data.remote.response.DetailProduct
+import com.sfasm.data.remote.response.HomeResponse
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.data.remote.response.NewCustomersResponse
@@ -54,8 +55,8 @@ interface CustomerApi {
     @GET("api-sfa-android/v1/customer-categories/get-select?type=1")
     suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<MutableList<CustomerCategory>>>
 
-    @GET("api-sfa-android/v1/customer-assignments/visit-date/{date}")
-    suspend fun getCustomersHome(@Header("Authorization") token: String,@Path("date") date:String): Response<BaseModel<CustomerResponse>>
+    @GET("api-sfa-android/v1/home/date/{date}")
+    suspend fun getCustomersHome(@Header("Authorization") token: String,@Path("date") date:String): Response<BaseModel<HomeResponse>>
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

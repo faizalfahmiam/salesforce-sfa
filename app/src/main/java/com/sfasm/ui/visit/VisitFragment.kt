@@ -9,18 +9,19 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.sfasm.base.BaseResponse
+import com.sfasm.data.remote.response.CheckIn
 import com.sfasm.data.remote.response.Customer
 import com.sfasm.databinding.FragmentScanqrBinding
 import com.sfasm.ui.home.HomeViewModel
 import com.sfasm.ui.home.VisitCustomerAdapter
 import com.sfasm.utils.ConfirmationDialog
 
-class VisitFragment : Fragment() ,VisitClickListener<Customer>{
+class VisitFragment : Fragment() ,VisitClickListener<CheckIn>{
 
     private lateinit var binding: FragmentScanqrBinding
 
     private val viewModel by viewModels<VisitViewModel>()
-    private lateinit var CustomerAdapter: VisitAdapter
+    private lateinit var VisitAdapter: VisitAdapter
     private lateinit var linearLayoutManager: LinearLayoutManager
 
     override fun onCreateView(
@@ -35,12 +36,12 @@ class VisitFragment : Fragment() ,VisitClickListener<Customer>{
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViewModel()
-        viewModel.getCustomers(1,requireContext())
+        viewModel.getListCheckIn(1,requireContext())
     }
 
     private fun initViewModel() {
         initAdapter()
-        viewModel.customerResult.observe(this) {
+        viewModel.checkInResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
                     showLoading()
@@ -48,13 +49,13 @@ class VisitFragment : Fragment() ,VisitClickListener<Customer>{
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data?.data
-                    datap?.data.let { prod ->
-                        CustomerAdapter.setData(prod)
+                    val datap = it.data?.data?.content
+                    datap?.let { prod ->
+                        VisitAdapter.setData(prod)
                     }
                     binding.rvList.apply {
                         layoutManager = linearLayoutManager
-                        adapter = CustomerAdapter
+                        adapter = VisitAdapter
                     }
                     stopLoading()
                 }
@@ -72,14 +73,14 @@ class VisitFragment : Fragment() ,VisitClickListener<Customer>{
         binding.pbLoading.visibility = View.VISIBLE
     }
     fun initAdapter() {
-        CustomerAdapter = VisitAdapter (this)
+        VisitAdapter = VisitAdapter (this)
         linearLayoutManager = LinearLayoutManager(context)
     }
     fun stopLoading() {
         binding.pbLoading.visibility = View.GONE
     }
 
-    override fun onItemClick(position: Int, item: Customer) {
+    override fun onItemClick(position: Int, item: CheckIn) {
         val dialog = ConfirmationDialog(
             context = requireContext(),
             title = "Apakah Anda yakin akan kunjungan?",

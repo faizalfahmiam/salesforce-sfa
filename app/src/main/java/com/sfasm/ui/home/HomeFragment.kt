@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.sfasm.R
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.response.Customer
+import com.sfasm.data.remote.response.CustomerHome
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.databinding.FragmentHomeBinding
 import com.sfasm.databinding.FragmentProductBinding
@@ -27,7 +28,7 @@ import com.sfasm.utils.SessionManager
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
+class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
 
     private lateinit var binding: FragmentHomeBinding
     private val viewModel by viewModels<HomeViewModel>()
@@ -89,8 +90,8 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
 
                 is BaseResponse.Success -> {
                     stopLoading()
-                    val datap = it.data?.data
-                    datap?.data.let { prod ->
+                    val datap = it.data?.data?.customerAssignment
+                    datap?.customers.let { prod ->
                         CustomerAdapter.setData(prod)
                     }
                     binding.rvCustomer.apply {
@@ -120,7 +121,7 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<Customer> {
         binding.pbLoading.visibility = View.GONE
     }
 
-    override fun onItemClick(position: Int, item: Customer) {
+    override fun onItemClick(position: Int, item: CustomerHome) {
 //        val dialog = ConfirmationDialog(
 //            context = requireContext(),
 //            title = "Apakah Anda yakin akan kunjungan?",

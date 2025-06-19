@@ -11,6 +11,7 @@ import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.ProductRequest
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
+import com.sfasm.data.remote.response.HomeResponse
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
@@ -47,7 +48,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     private val customerRepo = CustomerRepository()
-    val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
+    val customerResult: MutableLiveData<BaseResponse<BaseModel<HomeResponse>>> = MutableLiveData()
     fun getCustomers(date:String,context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {

@@ -11,19 +11,20 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat.startActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.R
+import com.sfasm.data.remote.response.CheckIn
 import com.sfasm.data.remote.response.Customer
 import com.sfasm.data.remote.response.Product
 
-interface VisitClickListener<Customer> {
-    fun onItemClick(position: Int, item: Customer)
+interface VisitClickListener<CheckIn> {
+    fun onItemClick(position: Int, item: CheckIn)
 }
-class VisitAdapter(  private val listener: VisitClickListener<Customer>) :
+class VisitAdapter(  private val listener: VisitClickListener<CheckIn>) :
         RecyclerView.Adapter<VisitAdapter.SingleViewHolder>() {
 
     private var selected = -1
     var row_index=0
-    private var datas = ArrayList<Customer>()
-    fun setData(data: List<Customer>?) {
+    private var datas = ArrayList<CheckIn>()
+    fun setData(data: List<CheckIn>?) {
         if (data == null) return
         datas.addAll(data)
     }
@@ -61,7 +62,7 @@ class VisitAdapter(  private val listener: VisitClickListener<Customer>) :
         val product = datas[position]
         val cont = holder.itemView.context
         holder.namaProduk.text = product.name.toString()
-        holder.stok.text = product.phone.toString()
+        holder.stok.text = product.visitDate.toString()
         holder.ivNext.setOnClickListener {
 //            val intent = Intent(cont, DetailProductActivity::class.java)
 //            intent.putExtra("brandid", product.systemid)

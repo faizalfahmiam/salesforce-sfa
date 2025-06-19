@@ -11,6 +11,7 @@ import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailCustomer
 import com.sfasm.data.remote.response.DetailProduct
+import com.sfasm.data.remote.response.HomeResponse
 import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.data.remote.response.NewCustomersResponse
 import com.sfasm.data.remote.response.ProductResponse
@@ -19,7 +20,7 @@ import com.sfasm.utils.SessionManager
 import retrofit2.Response
 
 class CustomerRepository {
-    suspend fun getCustomerHome(date:String,context: Context): Response<BaseModel<CustomerResponse>>? {
+    suspend fun getCustomerHome(date:String,context: Context): Response<BaseModel<HomeResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.getCustomersHome(token,date)
     }

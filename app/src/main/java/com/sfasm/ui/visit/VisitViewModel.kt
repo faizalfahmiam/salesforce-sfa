@@ -9,11 +9,13 @@ import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.api.request.LoginRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.response.CheckinResponse
 import com.sfasm.data.remote.response.CustomerResponse
 import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
+import com.sfasm.repository.CheckInRepository
 import com.sfasm.repository.CustomerRepository
 import com.sfasm.repository.ProductRepository
 import com.sfasm.repository.UserRepository
@@ -21,21 +23,21 @@ import com.sfasm.ui.auth.LoginActivity
 import com.sfasm.utils.SessionManager
 import kotlinx.coroutines.launch
 class VisitViewModel(application: Application) : AndroidViewModel(application) {
-    private val customerRepo = CustomerRepository()
-    val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
-    fun getCustomers(page:Int,context: Context) {
-        customerResult.value = BaseResponse.Loading()
+    private val checkInRepo = CheckInRepository()
+    val checkInResult: MutableLiveData<BaseResponse<BaseModel<CheckinResponse>>> = MutableLiveData()
+    fun getListCheckIn(page:Int,context: Context) {
+        checkInResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
-                val response = customerRepo.getCustomer(page,context)
+                val response = checkInRepo.getListCheckIn(page,context)
                 if (response?.code() == 200) {
-                    customerResult.value = BaseResponse.Success(response.body())
+                    checkInResult.value = BaseResponse.Success(response.body())
                 } else {
-                    customerResult.value = BaseResponse.Error(response?.message())
+                    checkInResult.value = BaseResponse.Error(response?.message())
                 }
 
             } catch (ex: Exception) {
-                customerResult.value = BaseResponse.Error(ex.message)
+                checkInResult.value = BaseResponse.Error(ex.message)
             }
         }
     }

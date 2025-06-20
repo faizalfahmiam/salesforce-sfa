@@ -22,7 +22,7 @@ import retrofit2.Response
 class CustomerRepository {
     suspend fun getCustomerHome(date:String,context: Context): Response<BaseModel<HomeResponse>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
-        return  CustomerApi.getApi()?.getCustomersHome(token,date)
+        return  CustomerApi.getApi()?.getCustomersHome(token)
     }
    suspend fun getCustomer(page:Int,context: Context): Response<BaseModel<CustomerResponse>>? {
        val token ="Bearer "+ SessionManager.getToken(context)

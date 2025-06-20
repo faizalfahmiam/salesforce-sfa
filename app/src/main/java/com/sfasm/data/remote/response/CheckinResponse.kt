@@ -22,7 +22,7 @@ class CheckIn{
     @Expose
     var systemid: String? = null
 
-    @SerializedName("name")
+    @SerializedName("customer_name")
     @Expose
     var name: String? = null
 
@@ -50,3 +50,35 @@ class CheckIn{
     @Expose
     var selfieUrl: String? = null
 }
+
+// import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
+// import com.fasterxml.jackson.annotation.JsonProperty; // version 2.11.1
+/* ObjectMapper om = new ObjectMapper();
+Root root = om.readValue(myJsonString, Root.class); */
+
+
+class DetailCheckIn {
+    @SerializedName("name")
+    var name: String? = null
+
+    @SerializedName("street")
+    var street: String? = null
+
+    @SerializedName("latitude")
+    var latitude = 0
+
+    @SerializedName("longitude")
+    var longitude = 0
+
+    @SerializedName("systemid")
+    var systemid: String? = null
+
+    @SerializedName("sales_area_id")
+    var sales_area_id: String? = null
+
+    @SerializedName("sales_area_name")
+    var sales_area_name: String? = null
+    @SerializedName("check_in")
+    var check_in: CheckIn? = null
+}
+

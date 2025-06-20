@@ -9,9 +9,9 @@ class HomeResponse {
     @Expose
     var sfaUser: SfaUser? = null
 
-    @SerializedName("customer_assignment")
+    @SerializedName("customer_assignments")
     @Expose
-    var customerAssignment: CustomerAssignment? = null
+    var customerAssignment: MutableList<CustomerHome>? = null
 
     @SerializedName("totals")
     @Expose
@@ -74,11 +74,11 @@ class CustomerHome {
     @Expose
     var systemid: String? = null
 
-    @SerializedName("name")
+    @SerializedName("customer_name")
     @Expose
     var name: String? = null
 
-    @SerializedName("street")
+    @SerializedName("customer_assignment_doc_no")
     @Expose
     var street: String? = null
 

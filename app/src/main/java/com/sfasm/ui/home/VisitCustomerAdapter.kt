@@ -26,6 +26,7 @@ class VisitCustomerAdapter(  private val listener: VisitCustomerClickListener<Cu
     private var datas = ArrayList<CustomerHome>()
     fun setData(data: List<CustomerHome>?) {
         if (data == null) return
+        datas.clear()
         datas.addAll(data)
     }
 

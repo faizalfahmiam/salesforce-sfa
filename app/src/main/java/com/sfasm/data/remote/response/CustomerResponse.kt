@@ -84,7 +84,7 @@ data class Customer (
     @Expose
     var statusApproval: Int? = null,
 
-    @SerializedName("status_approval_memo")
+    @SerializedName("status_memo")
     @Expose
     var statusApprovalMemo: String? = null,
 

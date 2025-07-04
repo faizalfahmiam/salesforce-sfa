@@ -110,8 +110,8 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
                     if (data != null) {
                         for (i in data.indices)
                         {
-                            typesId.add(data[i].metricId?:"0")
-                            types.add(data[i].metricName?:"0")
+                            typesId.add(data[i].systemid?:"0")
+                            types.add(data[i].name?:"0")
                         }
                         if(data.isNotEmpty()){
                             val dialog = TypeSelectorMetricDialog(

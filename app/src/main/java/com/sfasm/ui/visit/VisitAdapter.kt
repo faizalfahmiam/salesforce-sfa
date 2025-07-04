@@ -64,16 +64,12 @@ class VisitAdapter(  private val listener: VisitClickListener<CheckIn>) :
         holder.namaProduk.text = product.customerName.toString()
         holder.stok.text = product.visitDate.toString()
         holder.ivNext.setOnClickListener {
-//            val intent = Intent(cont, DetailProductActivity::class.java)
+//            val intent = Intent(cont, VisitCustomerActivity::class.java)
 //            intent.putExtra("brandid", product.systemid)
 //            cont.startActivity(intent)
         }
         holder.itemView.setOnClickListener {
             listener.onItemClick(position, product)
-//            val intent = Intent(cont, DetailCustomerActivity::class.java)
-//            Log.e("brandid","${product.systemid}")
-//            intent.putExtra("brandid", product.systemid)
-//            cont.startActivity(intent)
         }
     }
     fun isNumber(s: String?): Boolean {

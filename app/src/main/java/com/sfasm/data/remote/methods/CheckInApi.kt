@@ -26,6 +26,8 @@ interface CheckInApi {
     suspend fun getDetailCheckIn(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<DetailCheckIn>>
     @POST("api-sfa-android/v1/customer-assignment-details/{id}/check-in")
     suspend fun saveCheckIn(@Header("Authorization") token: String,@Body param: CheckInRequest,@Path("id") id:String):Response<BaseModel<CheckIn>>
+
+
     @GET("api-sfa-android/v1/check-in/search")
     suspend fun searchCheckIns(@Header("Authorization") token: String,
                                @Query("name") name: String,

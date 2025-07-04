@@ -1,10 +1,9 @@
 package com.sfasm.ui.home
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.GestureDetector
-import android.view.MotionEvent
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -12,7 +11,11 @@ import com.sfasm.R
 import com.sfasm.databinding.ActivityHomeBinding
 import com.sfasm.ui.auth.LoginActivity
 import com.sfasm.ui.cart.CartActivity
+import com.sfasm.ui.customer.CustomerFragment
+import com.sfasm.ui.product.ProductFragment
 import com.sfasm.ui.profile.ProfileActivity
+import com.sfasm.ui.salesorder.SalesOrderFragment
+import com.sfasm.ui.visit.VisitFragment
 import com.sfasm.utils.SessionManager
 
 class HomeActivity : AppCompatActivity() {
@@ -26,62 +29,33 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
-        val adapter = ViewPagerAdapter(this)
-
-        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
-            override fun onFling(
-                event1: MotionEvent?,
-                event2: MotionEvent,
-                velocityX: Float,
-                velocityY: Float
-            ): Boolean {
-                if (event1?.x!! < swipeSensitivity) {
-                    if (event2.x - event1.x > swipeSensitivity) {
-                        if (binding.viewPager.currentItem > 0) {
-                            binding.viewPager.setCurrentItem(
-                                binding.viewPager.currentItem - 1,
-                                true
-                            )
-                        }
-                    } else if (event1.x - event2.x > swipeSensitivity) {
-                        if (binding.viewPager.currentItem < binding.viewPager.adapter?.itemCount ?: 0 - 1) {
-                            binding.viewPager.setCurrentItem(
-                                binding.viewPager.currentItem + 1,
-                                true
-                            )
-                        }
-                    }
-                }
-                return true
-            }
-        })
-        binding.viewPager.adapter = adapter
+        openFragment(HomeFragment())
         binding.bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.home -> {
-                    binding.viewPager.currentItem = 0
+                    openFragment(HomeFragment())
                     true
                 }
                 R.id.Customer -> {
-                    binding.viewPager.currentItem = 1
+                    openFragment(CustomerFragment())
                     true
                 }
                 R.id.Visit -> {
-                    binding.viewPager.currentItem = 2
+                    openFragment(VisitFragment())
                     true
                 }
                 R.id.SalesOrder -> {
-                    binding.viewPager.currentItem = 3
+                    openFragment(SalesOrderFragment())
                     true
                 }
 
                 R.id.Product -> {
-                    binding.viewPager.currentItem = 4
+                    openFragment(ProductFragment())
                     true
                 }
 
                 else -> {
-                    binding.viewPager.currentItem = 0
+                    openFragment(HomeFragment())
                     true
                 }
             }
@@ -122,7 +96,7 @@ class HomeActivity : AppCompatActivity() {
 //            startActivity(intent)
 //        }
     }
-    private  fun loadFragment(fragment: Fragment){
+    private  fun openFragment(fragment: Fragment){
         val transaction = supportFragmentManager.beginTransaction()
         transaction.replace(R.id.container,fragment)
         transaction.commit()

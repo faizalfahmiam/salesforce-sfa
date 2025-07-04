@@ -11,11 +11,13 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.base.BaseResponse
+import com.sfasm.data.remote.request.CartRequest
 import com.sfasm.data.remote.response.Product
 import com.sfasm.databinding.FragmentProductBinding
+import com.sfasm.ui.salesorder.dialog.TypeSelectorDialog
 import com.sfasm.utils.EndlessRecyclerViewScrollListener
 
-class ProductFragment : Fragment() {
+class ProductFragment : Fragment() , ProductClickListener<Product>{
 
     private val viewModel by viewModels<ProductViewModel>()
     private lateinit var binding: FragmentProductBinding
@@ -25,6 +27,9 @@ class ProductFragment : Fragment() {
     var isSearch = false
     var keyword=""
     var page = 1
+    var selectedMetricId = "0"
+    var selectedQty = 0
+    private lateinit var selectedItem :Product
     lateinit var dataProduct :MutableList<Product>
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -62,6 +67,70 @@ class ProductFragment : Fragment() {
                         adapter = ProductAdapter
                     }
                     stopLoading()
+                }
+
+                is BaseResponse.Error -> {
+                    stopLoading()
+                }
+                else -> {
+                    stopLoading()
+                }
+            }
+        }
+        viewModel.messageResult.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                    showLoading()
+                }
+
+                is BaseResponse.Success -> {
+                    stopLoading()
+                    Toast.makeText(requireContext(), it.data?.message, Toast.LENGTH_SHORT).show()
+                }
+
+                is BaseResponse.Error -> {
+                    stopLoading()
+                }
+                else -> {
+                    stopLoading()
+                }
+            }
+        }
+        viewModel.DetailProductsResult.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                    showLoading()
+                }
+
+                is BaseResponse.Success -> {
+                    stopLoading()
+                    val data = it.data?.data?.metricConversions
+                    var types  = mutableListOf<String>()
+                    var typesId = mutableListOf<String>()
+                    if (data != null) {
+                        for (i in data.indices)
+                        {
+                            typesId.add(data[i].metricId?:"0")
+                            types.add(data[i].metricName?:"0")
+                        }
+                        if(data.isNotEmpty()){
+                            val dialog = TypeSelectorMetricDialog(
+                                context = requireContext(),
+                                types = types
+                            ) { selectedType,value ->
+                                // Handle the selected type and value
+                                selectedMetricId=typesId[types.indexOf(selectedType)]
+                                val param = CartRequest(
+                                    itemId = selectedItem.systemid,
+                                    qty = selectedQty,
+                                    metricId = selectedMetricId,
+                                    price = 0
+                                )
+                                viewModel.addToCart(param,requireContext())
+                            }
+                            dialog.show()
+                        }
+                    }
                 }
 
                 is BaseResponse.Error -> {
@@ -129,7 +198,12 @@ class ProductFragment : Fragment() {
         binding.pbLoading.visibility = View.GONE
     }
     fun initAdapter() {
-        ProductAdapter = ProductAdapter ()
+        ProductAdapter = ProductAdapter (this)
         linearLayoutManager = LinearLayoutManager(context)
+    }
+
+    override fun onItemClick(position: Int, item: Product) {
+        selectedItem = item
+        viewModel.getDetailProduct(item.systemid ?:"0",requireContext())
     }
 }

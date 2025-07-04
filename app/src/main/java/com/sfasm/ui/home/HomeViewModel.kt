@@ -49,11 +49,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     }
     private val customerRepo = CustomerRepository()
     val customerResult: MutableLiveData<BaseResponse<BaseModel<HomeResponse>>> = MutableLiveData()
-    fun getCustomers(date:String,context: Context) {
+    fun getCustomers(context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
-                val response = customerRepo.getCustomerHome(date,context)
+                val response = customerRepo.getCustomerHome(context)
                 if (response?.code() == 200) {
                     customerResult.value = BaseResponse.Success(response.body())
                 } else {

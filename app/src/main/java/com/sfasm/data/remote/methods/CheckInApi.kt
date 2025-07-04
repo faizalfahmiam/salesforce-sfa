@@ -12,13 +12,13 @@ import retrofit2.http.Query
 
 interface CheckInApi {
 
-    @GET("api-sfa-android/v1/check-in")
+    @GET("api-sfa-android/v1/customer-assignment-details/summary")
     suspend fun getCheckIn(@Header("Authorization") token: String,
                             @Query("page") page: Int,
                             @Query("size") limit: Int): Response<BaseModel<CheckinResponse>>
-    @GET("api-sfa-android/v1/check-in/{id}")
+    @GET("api-sfa-android/v1/customer-assignment-details/{id}")
     suspend fun getDetailCheckIn(@Header("Authorization") token: String,@Path("id") id:String): Response<BaseModel<CheckIn>>
-    @GET("api-sfa-android/v1/check-in/search")
+    @GET("api-sfa-android/v1/customer-assignment-details/summary/search")
     suspend fun searchCheckIns(@Header("Authorization") token: String,
                                @Query("name") name: String,
                                @Query("page") page: Int,

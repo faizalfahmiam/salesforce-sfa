@@ -17,36 +17,36 @@ class CheckinResponse {
     var meta: Meta? = null
 
 }
-class CheckIn{
+class CheckIn {
+    @SerializedName("visited")
+    @Expose
+    var visited: Boolean? = null
+
     @SerializedName("systemid")
     @Expose
     var systemid: String? = null
-
-    @SerializedName("name")
-    @Expose
-    var name: String? = null
 
     @SerializedName("customer_id")
     @Expose
     var customerId: String? = null
 
+    @SerializedName("customer_name")
+    @Expose
+    var customerName: String? = null
+
+    @SerializedName("customer_assignment_id")
+    @Expose
+    var customerAssignmentId: String? = null
+
+    @SerializedName("customer_assignment_doc_no")
+    @Expose
+    var customerAssignmentDocNo: String? = null
+
     @SerializedName("visit_date")
     @Expose
     var visitDate: String? = null
 
-    @SerializedName("latitude")
+    @SerializedName("is_visited")
     @Expose
-    var latitude: Int? = null
-
-    @SerializedName("longitude")
-    @Expose
-    var longitude: Int? = null
-
-    @SerializedName("check_in_date_time")
-    @Expose
-    var checkInDateTime: String? = null
-
-    @SerializedName("selfie_url")
-    @Expose
-    var selfieUrl: String? = null
+    private var isVisited: Boolean? = null
 }

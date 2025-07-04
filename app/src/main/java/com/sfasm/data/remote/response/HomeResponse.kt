@@ -9,9 +9,9 @@ class HomeResponse {
     @Expose
     var sfaUser: SfaUser? = null
 
-    @SerializedName("customer_assignment")
+    @SerializedName("customer_assignments")
     @Expose
-    var customerAssignment: CustomerAssignment? = null
+    var customerAssignment: MutableList<CustomerHome>? = null
 
     @SerializedName("totals")
     @Expose
@@ -47,9 +47,12 @@ class Totals {
     @Expose
     var totalVisit: String? = null
 
-    @SerializedName("total_order")
+    @SerializedName("total_order_delivered")
     @Expose
-    var totalOrder: String? = null
+    var totalOrderDeliver: String? = null
+    @SerializedName("total_order_not_delivered")
+    @Expose
+    var totalOrderNotDelicer: String? = null
 }
 class CustomerAssignment {
     @SerializedName("systemid")
@@ -68,37 +71,36 @@ class CustomerAssignment {
     @Expose
     var customers: List<CustomerHome>? = null
 }
-
 class CustomerHome {
+    @SerializedName("visited")
+    @Expose
+    var visited: Boolean? = null
+
     @SerializedName("systemid")
     @Expose
     var systemid: String? = null
 
-    @SerializedName("name")
+    @SerializedName("customer_id")
     @Expose
-    var name: String? = null
+    var customerId: String? = null
 
-    @SerializedName("street")
+    @SerializedName("customer_name")
     @Expose
-    var street: String? = null
+    var customerName: String? = null
 
-    @SerializedName("sales_area_id")
+    @SerializedName("customer_assignment_id")
     @Expose
-    var salesAreaId: String? = null
+    var customerAssignmentId: String? = null
 
-    @SerializedName("sales_area_name")
+    @SerializedName("customer_assignment_doc_no")
     @Expose
-    var salesAreaName: String? = null
+    var customerAssignmentDocNo: String? = null
 
-    @SerializedName("latitude")
+    @SerializedName("visit_date")
     @Expose
-    var latitude: Int? = null
-
-    @SerializedName("longitude")
-    @Expose
-    var longitude: Int? = null
+    var visitDate: String? = null
 
     @SerializedName("is_visited")
     @Expose
-    var isVisited: Boolean? = null
+    private var isVisited: Boolean? = null
 }

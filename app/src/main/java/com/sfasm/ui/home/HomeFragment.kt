@@ -58,7 +58,6 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
         }
         val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
         val formattedDateTime = currentDateTime.format(formatter)
-        viewModel.getCustomers(formattedDateTime,requireContext())
     }
 
     private fun initViewModel() {
@@ -91,13 +90,19 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
                 is BaseResponse.Success -> {
                     stopLoading()
                     val datap = it.data?.data?.customerAssignment
-                    datap?.customers.let { prod ->
+                    datap?.let { prod ->
                         CustomerAdapter.setData(prod)
                     }
                     binding.rvCustomer.apply {
                         layoutManager = linearLayoutManager
                         adapter = CustomerAdapter
                     }
+                    val totalsalsesDeliver =  it.data?.data?.totals?.totalOrderDeliver
+                    val totalsalsesNotDeliver =  it.data?.data?.totals?.totalOrderNotDelicer
+                    val totalsalsesVisit =  it.data?.data?.totals?.totalVisit
+                    binding.tvTotalSales.text = totalsalsesDeliver.toString()
+                    binding.tvTotalNotdeliver.text = totalsalsesNotDeliver.toString()
+                    binding.tvTotalVisit.text = totalsalsesVisit.toString()
                     stopLoading()
                 }
 
@@ -139,5 +144,10 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
         val intent = Intent(requireContext(), VisitCustomerActivity::class.java)
         intent.putExtra("brandid", item.systemid)
         startActivity(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getCustomers(requireContext())
     }
 }

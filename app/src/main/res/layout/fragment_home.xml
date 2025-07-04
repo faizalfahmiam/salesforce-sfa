@@ -32,9 +32,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:textStyle="bold"
-                android:text="Total  Order"
+                android:text="Total  Deliver"
                 android:textColor="@color/white"
-                android:textSize="16sp" />
+                android:textSize="12sp" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvTotalSales"
@@ -44,7 +44,26 @@
                 android:text="0"
                 android:textStyle="bold"
                 android:textColor="@color/white"
-                android:textSize="40sp" />
+                android:textSize="20sp" />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvxTotalNotdeliver"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textStyle="bold"
+                android:text="Total Not Deliver"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTotalNotdeliver"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="2"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -67,7 +86,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:textStyle="bold"
-                android:text="Total Kunjungan"
+                android:text="Total Visit"
                 android:textColor="@color/black"
                 android:textSize="18sp" />
 
@@ -98,8 +117,9 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCustomer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitle"
         tools:layout_editor_absoluteX="24dp" />
 

@@ -82,6 +82,3 @@ class DetailCheckIn {
     var check_in: CheckIn? = null
 }
 
-
-
-

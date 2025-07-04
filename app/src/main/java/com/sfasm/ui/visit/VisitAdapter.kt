@@ -61,7 +61,7 @@ class VisitAdapter(  private val listener: VisitClickListener<CheckIn>) :
     override fun onBindViewHolder(holder: SingleViewHolder, position: Int) {
         val product = datas[position]
         val cont = holder.itemView.context
-        holder.namaProduk.text = product.name.toString()
+        holder.namaProduk.text = product.customerName.toString()
         holder.stok.text = product.visitDate.toString()
         holder.ivNext.setOnClickListener {
 //            val intent = Intent(cont, VisitCustomerActivity::class.java)

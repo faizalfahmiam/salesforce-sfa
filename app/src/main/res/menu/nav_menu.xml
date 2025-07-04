@@ -15,7 +15,7 @@
     <item
         android:id="@+id/SalesOrder"
         android:icon="@drawable/ic_sh_cart"
-        android:title="Sales Order" />
+        android:title="Sales Quote" />
     <item
         android:id="@+id/Product"
         android:icon="@drawable/ic_product"

@@ -106,28 +106,7 @@ class SellPrice {
     @Expose
     var price: Int? = null
 }
-class MetricConversion {
-    @SerializedName("metric_id")
-    @Expose
-    var metricId: String? = null
-
-    @SerializedName("metric_name")
-    @Expose
-    var metricName: String? = null
-
-    @SerializedName("unit")
-    @Expose
-    var unit: Int? = null
-
-    @SerializedName("barcode")
-    @Expose
-    var barcode: String? = null
-}
 class DetailProduct {
-    @SerializedName("systemid")
-    @Expose
-    var systemid: String? = null
-
     @SerializedName("code")
     @Expose
     var code: String? = null
@@ -136,85 +115,9 @@ class DetailProduct {
     @Expose
     var name: String? = null
 
-    @SerializedName("brand_id")
-    @Expose
-    var brandId: String? = null
-
-    @SerializedName("brand_name")
-    @Expose
-    var brandName: String? = null
-
-    @SerializedName("is_purchasable")
-    @Expose
-    var isPurchasable: Boolean? = null
-
-    @SerializedName("is_salable")
-    @Expose
-    var isSalable: Boolean? = null
-
-    @SerializedName("is_taxable")
-    @Expose
-    var isTaxable: Boolean? = null
-
-    @SerializedName("is_active")
-    @Expose
-    var isActive: Boolean? = null
-
     @SerializedName("memo")
     @Expose
     var memo: String? = null
-
-    @SerializedName("barcode")
-    @Expose
-    var barcode: String? = null
-
-    @SerializedName("inventory_metric_id")
-    @Expose
-    var inventoryMetricId: String? = null
-
-    @SerializedName("inventory_metric_name")
-    @Expose
-    var inventoryMetricName: String? = null
-
-    @SerializedName("purchase_metric_id")
-    @Expose
-    var purchaseMetricId: String? = null
-
-    @SerializedName("purchase_metric_name")
-    @Expose
-    var purchaseMetricName: String? = null
-
-    @SerializedName("sales_metric_id")
-    @Expose
-    var salesMetricId: String? = null
-
-    @SerializedName("sales_metric_name")
-    @Expose
-    var salesMetricName: String? = null
-
-    @SerializedName("min_stock")
-    @Expose
-    var minStock: Int? = null
-
-    @SerializedName("max_stock")
-    @Expose
-    var maxStock: Int? = null
-
-    @SerializedName("is_stockable")
-    @Expose
-    var isStockable: Boolean? = null
-
-    @SerializedName("is_minus_stock_allowed")
-    @Expose
-    var isMinusStockAllowed: Boolean? = null
-
-    @SerializedName("is_qc_required")
-    @Expose
-    var isQcRequired: Boolean? = null
-
-    @SerializedName("allow_over_order_qty_received")
-    @Expose
-    var allowOverOrderQtyReceived: Boolean? = null
 
     @SerializedName("categories")
     @Expose
@@ -224,17 +127,9 @@ class DetailProduct {
     @Expose
     var metricConversions: List<MetricConversion>? = null
 
-    @SerializedName("sell_prices")
+    @SerializedName("systemid")
     @Expose
-    var sellPrices: List<SellPrice>? = null
-
-    @SerializedName("substitution_items")
-    @Expose
-    var substitutionItems: List<Any>? = null
-
-    @SerializedName("account_pairings")
-    @Expose
-    var accountPairings: List<AccountPairing>? = null
+    var systemid: String? = null
 }
 class Category {
     @SerializedName("systemid")
@@ -269,4 +164,17 @@ class AccountPairing {
     @SerializedName("memo")
     @Expose
     var memo: Any? = null
+}
+class MetricConversion {
+    @SerializedName("name")
+    @Expose
+    var name: String? = null
+
+    @SerializedName("price")
+    @Expose
+    var price: Int? = null
+
+    @SerializedName("systemid")
+    @Expose
+    var systemid: String? = null
 }

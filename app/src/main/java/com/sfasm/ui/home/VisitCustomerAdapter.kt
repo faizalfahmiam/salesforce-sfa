@@ -60,17 +60,17 @@ class VisitCustomerAdapter(  private val listener: VisitCustomerClickListener<Cu
     }
 
     override fun onBindViewHolder(holder: SingleViewHolder, position: Int) {
-        val product = datas[position]
+        val Customer = datas[position]
         val cont = holder.itemView.context
-        holder.namaProduk.text = product.name.toString()
-        holder.stok.text = product.street.toString()
+        holder.namaProduk.text = Customer.customerName
+        holder.stok.text = Customer.customerAssignmentDocNo
         holder.ivNext.setOnClickListener {
 //            val intent = Intent(cont, DetailProductActivity::class.java)
 //            intent.putExtra("brandid", product.systemid)
 //            cont.startActivity(intent)
         }
         holder.itemView.setOnClickListener {
-            listener.onItemClick(position, product)
+            listener.onItemClick(position, Customer)
 //            val intent = Intent(cont, DetailCustomerActivity::class.java)
 //            Log.e("brandid","${product.systemid}")
 //            intent.putExtra("brandid", product.systemid)

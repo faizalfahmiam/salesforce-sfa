@@ -72,6 +72,10 @@ class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
             val intent = Intent(requireContext(), AddOrderActivity::class.java)
             startActivity(intent)
         }
+        binding.itemOrder.setOnClickListener {
+            val intent = Intent(requireContext(), DetailOrderActivity::class.java)
+            startActivity(intent)
+        }
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE

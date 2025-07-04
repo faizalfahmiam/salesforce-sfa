@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat.startActivity
@@ -14,8 +15,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.R
 import com.sfasm.data.remote.response.Product
 
-
-class ProductAdapter() :
+interface ProductClickListener<Product> {
+    fun onItemClick(position: Int, item: Product)
+}
+class ProductAdapter(private val listener:ProductClickListener<Product>) :
         RecyclerView.Adapter<ProductAdapter.SingleViewHolder>() {
 
     private var selected = -1
@@ -68,6 +71,10 @@ class ProductAdapter() :
             intent.putExtra("brandid", product.systemid)
             cont.startActivity(intent)
         }
+
+        holder.btnCart.setOnClickListener {
+           listener.onItemClick(position,product)
+        }
         holder.itemView.setOnClickListener {
             val intent = Intent(cont, DetailProductActivity::class.java)
             Log.e("brandid","${product.systemid}")
@@ -89,6 +96,7 @@ class ProductAdapter() :
         var stok: TextView = itemView.findViewById(R.id.tvStock)
         var namaProduk: TextView = itemView.findViewById(R.id.tvNamaProduk)
         var ivNext: ImageView = itemView.findViewById(R.id.ivNext)
+        var btnCart:Button = itemView.findViewById(R.id.btnToCart)
     }
 
 }

@@ -22,12 +22,13 @@ import com.sfasm.databinding.ActivitySelectProductSoBinding
 import com.sfasm.databinding.FragmentProductBinding
 import com.sfasm.ui.home.HomeActivity
 import com.sfasm.ui.product.ProductAdapter
+import com.sfasm.ui.product.ProductClickListener
 import com.sfasm.ui.product.ProductViewModel
 import com.sfasm.ui.salesorder.dialog.TypeSelectorDialog
 import com.sfasm.utils.EndlessRecyclerViewScrollListener
 import com.sfasm.utils.SessionManager
 
-class SelectProductSOActivity : AppCompatActivity() {
+class SelectProductSOActivity : AppCompatActivity(), ProductClickListener<Product> {
 
     private lateinit var binding: ActivitySelectProductSoBinding
     private val viewModel by viewModels<ProductViewModel>()
@@ -127,7 +128,11 @@ class SelectProductSOActivity : AppCompatActivity() {
         binding.pbLoading.visibility = View.GONE
     }
     fun initAdapter() {
-        ProductAdapter = ProductAdapter ()
+        ProductAdapter = ProductAdapter (this)
         linearLayoutManager = LinearLayoutManager(this)
+    }
+
+    override fun onItemClick(position: Int, item: Product) {
+
     }
 }

@@ -97,9 +97,12 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
                         layoutManager = linearLayoutManager
                         adapter = CustomerAdapter
                     }
-                    val total = it.data?.data?.totals
-                    binding.tvTotalSales.text = total?.totalOrder.toString()
-                    binding.tvTotalVisit.text = total?.totalVisit.toString()
+                    val totalsalsesDeliver =  it.data?.data?.totals?.totalOrderDeliver
+                    val totalsalsesNotDeliver =  it.data?.data?.totals?.totalOrderNotDelicer
+                    val totalsalsesVisit =  it.data?.data?.totals?.totalVisit
+                    binding.tvTotalSales.text = totalsalsesDeliver.toString()
+                    binding.tvTotalNotdeliver.text = totalsalsesNotDeliver.toString()
+                    binding.tvTotalVisit.text = totalsalsesVisit.toString()
                     stopLoading()
                 }
 
@@ -145,6 +148,6 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
 
     override fun onResume() {
         super.onResume()
-        viewModel.getCustomers("",requireContext())
+        viewModel.getCustomers(requireContext())
     }
 }

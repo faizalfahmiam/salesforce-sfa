@@ -50,7 +50,7 @@ interface CustomerApi {
                                 @Query("name") name: String,
                                 @Query("page") page: Int,
                                 @Query("size") limit: Int): Response<BaseModel<CustomerResponse>>
-    @POST(" api-sfa-android/v1/customer-proposals")
+    @POST("api-sfa-android/v1/customer-proposals")
     suspend fun addNewCustomer(@Header("Authorization") token: String,@Body param: NewCustomerRequest):Response<BaseModel<NewCustomerResponse>>
     @GET("api-sfa-android/v1/customer-categories/get-select?type=1")
     suspend fun getCategoryCustomers(@Header("Authorization") token: String): Response<BaseModel<MutableList<CustomerCategory>>>

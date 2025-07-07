@@ -21,3 +21,9 @@ data class CartRequest (
     @Expose
     var price: Int? = null
 )
+
+data class qtyCartRequest (
+    @SerializedName("qty")
+    @Expose
+    var qty: Int? = null
+)

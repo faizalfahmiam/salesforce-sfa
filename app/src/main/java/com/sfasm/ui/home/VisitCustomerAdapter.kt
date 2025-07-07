@@ -1,6 +1,7 @@
 package com.sfasm.ui.home
 
 import R2
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
@@ -29,7 +30,11 @@ class VisitCustomerAdapter(  private val listener: VisitCustomerClickListener<Cu
         datas.clear()
         datas.addAll(data)
     }
-
+    @SuppressLint("NotifyDataSetChanged")
+    fun clearData(){
+        datas.clear()
+        notifyDataSetChanged()
+    }
     var onClick: OnItemClickListener? = null
 
     fun setOnItemClickLitener(mOnItemClickListener: OnItemClickListener) {

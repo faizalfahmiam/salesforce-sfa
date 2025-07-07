@@ -9,6 +9,7 @@ import com.sfasm.data.remote.methods.ProductApi
 import com.sfasm.data.remote.request.CartRequest
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.request.qtyCartRequest
 import com.sfasm.data.remote.response.Cart
 import com.sfasm.data.remote.response.CheckIn
 import com.sfasm.data.remote.response.CheckinResponse
@@ -28,5 +29,13 @@ class CartRepository {
     suspend fun addCart(context: Context,param: CartRequest): Response<BaseModel<MutableList<Cart>>>? {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CartApi.getApi()?.addCart(token,param)
+    }
+    suspend fun deleteCart(context: Context,id: String): Response<BaseModel<MutableList<Cart>>>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CartApi.getApi()?.deleteCart(token,id)
+    }
+    suspend fun updateQtyCart(context: Context,id: String,param:qtyCartRequest): Response<BaseModel<MutableList<Cart>>>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CartApi.getApi()?.updateQtyCart(token,id,param)
     }
 }

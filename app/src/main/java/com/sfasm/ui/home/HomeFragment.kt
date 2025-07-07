@@ -148,6 +148,7 @@ class HomeFragment: Fragment(), VisitCustomerClickListener<CustomerHome> {
 
     override fun onResume() {
         super.onResume()
+        CustomerAdapter.clearData()
         viewModel.getCustomers(requireContext())
     }
 }

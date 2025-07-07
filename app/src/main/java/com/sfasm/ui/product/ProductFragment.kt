@@ -26,7 +26,7 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
     private var datas = ArrayList<Product>()
     var isSearch = false
     var keyword=""
-    var page = 1
+    var pageP = 1
     var selectedMetricId = "0"
     var selectedQty = 0
     private lateinit var selectedItem :Product
@@ -59,8 +59,8 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
                     datap?.data.let { prod ->
                         if (prod != null) {
                             datas.addAll(prod)
+                            ProductAdapter.setData(datas)
                         }
-                        ProductAdapter.setData(datas)
                     }
                     binding.rvList.apply {
                         layoutManager = linearLayoutManager
@@ -141,7 +141,6 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
                 }
             }
         }
-        viewModel.getProductItems(1,requireContext())
         binding.rvList.addOnScrollListener(object : EndlessRecyclerViewScrollListener(linearLayoutManager) {
             override fun onScrolled(view: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(view, dx, dy)
@@ -153,9 +152,9 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
 
             override fun onLoadMore(page: Int, totalItemsCount: Int, view: RecyclerView?) {
                 if(!isSearch){
-                    viewModel.getProductItems(page+1, requireContext())
+                    viewModel.getProductItems(pageP+1, requireContext())
                 }else{
-                    viewModel.searchProduct(keyword,requireContext(),page)
+                    viewModel.searchProduct(keyword,requireContext(),pageP)
                 }
             }
         })
@@ -165,11 +164,11 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
                 val searchText = query
                 if(query.isNotEmpty()){
                     isSearch=true
-                    page=1
+                    pageP=1
                     keyword = searchText
                     datas.clear()
                     ProductAdapter.clearData()
-                    viewModel.searchProduct(searchText,requireContext(),page)
+                    viewModel.searchProduct(searchText,requireContext(),pageP)
                 }else{
                     isSearch=false
                 }
@@ -183,10 +182,10 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
             }
         })
         binding.svSearch.setOnCloseListener {
-            page = 1
+            pageP = 1
             datas.clear()
             ProductAdapter.clearData()
-            viewModel.getProductItems(page, requireContext())
+            viewModel.getProductItems(pageP, requireContext())
             false
         }
     }
@@ -205,5 +204,10 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
     override fun onItemClick(position: Int, item: Product) {
         selectedItem = item
         viewModel.getDetailProduct(item.systemid ?:"0",requireContext())
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getProductItems(pageP,requireContext())
     }
 }

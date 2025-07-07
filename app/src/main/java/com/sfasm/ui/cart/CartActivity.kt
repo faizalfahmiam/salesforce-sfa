@@ -1,37 +1,25 @@
 package com.sfasm.ui.cart
 
-import android.content.Intent
-import android.content.Intent.FLAG_ACTIVITY_NO_HISTORY
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.SearchView
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.base.BaseResponse
+import com.sfasm.data.remote.request.qtyCartRequest
 import com.sfasm.data.remote.response.Cart
-import com.sfasm.data.remote.response.LoginResponse
-import com.sfasm.data.remote.response.Product
 import com.sfasm.databinding.ActivityCartBinding
-import com.sfasm.databinding.ActivityDetailProductBinding
-import com.sfasm.ui.home.HomeActivity
-import com.sfasm.ui.product.ProductAdapter
-import com.sfasm.ui.product.ProductViewModel
-import com.sfasm.ui.salesorder.AddOrderActivity
-import com.sfasm.utils.EndlessRecyclerViewScrollListener
-import com.sfasm.utils.SessionManager
+import com.sfasm.utils.LoadingDialog
 
-class CartActivity : AppCompatActivity() {
+class CartActivity : AppCompatActivity(),CartListener<Cart> {
 
     private lateinit var binding: ActivityCartBinding
     private val viewModel by viewModels<CartViewModel>()
     private var datas = ArrayList<Cart>()
-    private lateinit var ProductAdapter: CartAdapter
+    private lateinit var CartAdapter: CartAdapter
     private lateinit var linearLayoutManager: LinearLayoutManager
-
+    val loadingdialog: LoadingDialog = LoadingDialog(this@CartActivity)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityCartBinding.inflate(layoutInflater)
@@ -56,11 +44,15 @@ class CartActivity : AppCompatActivity() {
                     val datap = it.data?.data
                     datap?.let { prod ->
                         datas.addAll(prod)
-                        ProductAdapter.setData(datas)
+                        CartAdapter.setData(datas)
+                        if(datas.isNotEmpty())  {
+                            binding.cbAll.visibility = View.VISIBLE
+                            binding.cvBottom.visibility = View.VISIBLE
+                        }
                     }
                     binding.rvList.apply {
                         layoutManager = linearLayoutManager
-                        adapter = ProductAdapter
+                        adapter = CartAdapter
                     }
                     stopLoading()
                 }
@@ -73,7 +65,41 @@ class CartActivity : AppCompatActivity() {
                 }
             }
         }
-        viewModel.getListChart(1,this)
+        viewModel.deleteCartResult.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                }
+
+                is BaseResponse.Success -> {
+                }
+
+                is BaseResponse.Error -> {
+                    loadingdialog.dismissdialog()
+                }
+                else -> {
+                    loadingdialog.dismissdialog()
+                }
+            }
+        }
+        viewModel.qtyCartResult.observe(this) {
+            when (it) {
+                is BaseResponse.Loading -> {
+                    loadingdialog.startLoadingdialog()
+                }
+
+                is BaseResponse.Success -> {
+                    val datap = it.data?.data
+                    loadingdialog.dismissdialog()
+                }
+
+                is BaseResponse.Error -> {
+                    loadingdialog.dismissdialog()
+                }
+                else -> {
+                    loadingdialog.dismissdialog()
+                }
+            }
+        }
 //        binding.rvList.addOnScrollListener(object : EndlessRecyclerViewScrollListener(linearLayoutManager) {
 //            override fun onScrolled(view: RecyclerView, dx: Int, dy: Int) {
 //                super.onScrolled(view, dx, dy)
@@ -88,6 +114,43 @@ class CartActivity : AppCompatActivity() {
 //            }
 //        })
 
+        binding.cbAll.setOnCheckedChangeListener { buttonView, isChecked ->
+            if(isChecked){
+                binding.tvDelete.visibility = View.VISIBLE
+                CartAdapter.setCheckedAll()
+            }else{
+                CartAdapter.setUnCheckedAll()
+                binding.tvDelete.visibility = View.GONE
+            }
+        }
+        binding.tvDelete.setOnClickListener {
+            val qtyslected = CartAdapter.getDataCheked().size
+            val allata = CartAdapter.getData().size
+            if(binding.cbAll.isChecked||allata==qtyslected){
+                val carts =  CartAdapter.getDataCheked()
+                for (i in carts.indices){
+                    viewModel.deleteChartItem(this,carts[i].systemid?:"0")
+                    CartAdapter.clearData()
+                }
+                binding.tvDelete.visibility = View.GONE
+                binding.cvBottom.visibility = View.GONE
+            }else{
+                val carts =  CartAdapter.getDataCheked()
+                for (i in carts.indices){
+                    viewModel.deleteChartItem(this,carts[i].systemid?:"0")
+                }
+                if(carts.size>1){
+                    CartAdapter.deleteDataSelected()
+                }
+                else{
+                    val carts =  CartAdapter.getDataCheked()
+                    for (i in carts.indices){
+                        CartAdapter.deleteData(carts[i])
+                    }
+
+                }
+            }
+        }
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE
@@ -97,7 +160,32 @@ class CartActivity : AppCompatActivity() {
         binding.pbLoading.visibility = View.GONE
     }
     fun initAdapter() {
-        ProductAdapter = CartAdapter ()
+        CartAdapter = CartAdapter (this)
         linearLayoutManager = LinearLayoutManager(this@CartActivity)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        CartAdapter.clearData()
+        viewModel.getListChart(1,this)
+    }
+
+    override fun onItemClick(position: Int, item: Cart) {
+        TODO("Not yet implemented")
+    }
+
+    override fun deleteCart(position: Int, item: Cart) {
+        if(CartAdapter.getDataCheked().isNotEmpty()) binding.tvDelete.visibility = View.VISIBLE
+        else binding.tvDelete.visibility = View.GONE
+    }
+
+    override fun plusCart(position: Int, item: Cart) {
+        val param = qtyCartRequest(item.qty)
+        viewModel.updateQtyChartItem(this,item.systemid?:"",param)
+    }
+
+    override fun minusCart(position: Int, item: Cart) {
+        val param = qtyCartRequest(item.qty)
+        viewModel.updateQtyChartItem(this,item.systemid?:"",param)
     }
 }

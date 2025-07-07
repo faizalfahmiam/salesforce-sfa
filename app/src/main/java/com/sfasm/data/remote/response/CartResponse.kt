@@ -39,4 +39,6 @@ class Cart {
     @SerializedName("updated_at")
     @Expose
     var updatedAt: String? = null
+
+    var isSelected: Boolean = false
 }

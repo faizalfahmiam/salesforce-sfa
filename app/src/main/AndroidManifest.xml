@@ -34,6 +34,7 @@
         <activity android:name=".ui.salesorder.InputProductSoActivity"/>
         <activity android:name=".ui.salesorder.SelectProductSOActivity"/>
         <activity android:name=".ui.customer.AddCustomerActivity"/>
+        <activity android:name=".ui.customer.ChooseCustomerActivity"/>
         <activity android:name=".ui.salesorder.DetailOrderActivity"/>
     </application>
 

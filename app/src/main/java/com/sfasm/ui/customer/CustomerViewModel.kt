@@ -7,6 +7,7 @@ import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.NewCustomerRequest
 import com.sfasm.data.remote.request.ProductRequest
+import com.sfasm.data.remote.request.SalesQuoteRequest
 import com.sfasm.data.remote.response.CustomerCategory
 import com.sfasm.data.remote.response.CustomerCategoryResponse
 import com.sfasm.data.remote.response.CustomerResponse
@@ -16,19 +17,23 @@ import com.sfasm.data.remote.response.NewCustomerResponse
 import com.sfasm.data.remote.response.NewCustomersResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
+import com.sfasm.data.remote.response.SalesQuote
 import com.sfasm.repository.CustomerRepository
 import com.sfasm.repository.ProductRepository
+import com.sfasm.repository.SalesQuoteRepository
 import kotlinx.coroutines.launch
 
 class CustomerViewModel(application: Application) : AndroidViewModel(application) {
 
     private val customerRepo = CustomerRepository()
+    private val salesRepo = SalesQuoteRepository()
     val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
     val DetailCustomerResult: MutableLiveData<BaseResponse<BaseModel<DetailCustomer>>> = MutableLiveData()
     val messageResult: MutableLiveData<BaseResponse<BaseModel<NewCustomerResponse>>> = MutableLiveData()
     val customerCategory: MutableLiveData<BaseResponse<BaseModel<MutableList<CustomerCategory>>>> = MutableLiveData()
     val NewCustomerResult: MutableLiveData<BaseResponse<BaseModel<NewCustomersResponse>>> = MutableLiveData()
     val DetailNewCustomerResult: MutableLiveData<BaseResponse<BaseModel<DetailCustomer>>> = MutableLiveData()
+    val SalesQouteResult: MutableLiveData<BaseResponse<BaseModel<SalesQuote>>> = MutableLiveData()
     fun getCustomers(page:Int,context: Context) {
         customerResult.value = BaseResponse.Loading()
         viewModelScope.launch {
@@ -160,6 +165,21 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
 
             } catch (ex: Exception) {
                 messageResult.value = BaseResponse.Error(ex.message)
+            }
+        }
+    }  fun createSalesQuote(param:SalesQuoteRequest,context: Context) {
+        SalesQouteResult.value = BaseResponse.Loading()
+        viewModelScope.launch {
+            try {
+                val response = salesRepo.createSalesQuote(context,param)
+                if (response?.code() == 201) {
+                    SalesQouteResult.value = BaseResponse.Success(response.body())
+                } else {
+                    SalesQouteResult.value = BaseResponse.Error(response?.message())
+                }
+
+            } catch (ex: Exception) {
+                SalesQouteResult.value = BaseResponse.Error(ex.message)
             }
         }
     }

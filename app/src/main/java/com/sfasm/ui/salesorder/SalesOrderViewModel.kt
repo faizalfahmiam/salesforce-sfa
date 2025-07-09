@@ -14,28 +14,48 @@ import com.sfasm.data.remote.response.DetailProduct
 import com.sfasm.data.remote.response.LoginResponse
 import com.sfasm.data.remote.response.Product
 import com.sfasm.data.remote.response.ProductResponse
+import com.sfasm.data.remote.response.SalesQuote
+import com.sfasm.data.remote.response.SalesQuoteResponse
 import com.sfasm.repository.CustomerRepository
 import com.sfasm.repository.ProductRepository
+import com.sfasm.repository.SalesQuoteRepository
 import com.sfasm.repository.UserRepository
 import com.sfasm.ui.auth.LoginActivity
 import com.sfasm.utils.SessionManager
 import kotlinx.coroutines.launch
 class SalesOrderViewModel(application: Application) : AndroidViewModel(application) {
-    private val customerRepo = CustomerRepository()
-    val customerResult: MutableLiveData<BaseResponse<BaseModel<CustomerResponse>>> = MutableLiveData()
-    fun getCustomers(page:Int,context: Context) {
-        customerResult.value = BaseResponse.Loading()
+    private val salesQuoteRepo = SalesQuoteRepository()
+    val salesQuoteResult: MutableLiveData<BaseResponse<BaseModel<SalesQuoteResponse>>> = MutableLiveData()
+    val salesQuoteDetailResult: MutableLiveData<BaseResponse<BaseModel<SalesQuote>>> = MutableLiveData()
+    fun getSalesQuote(page:Int,context: Context) {
+        salesQuoteResult.value = BaseResponse.Loading()
         viewModelScope.launch {
             try {
-                val response = customerRepo.getCustomer(page,context)
+                val response = salesQuoteRepo.getSalesQuotes(page,context)
                 if (response?.code() == 200) {
-                    customerResult.value = BaseResponse.Success(response.body())
+                    salesQuoteResult.value = BaseResponse.Success(response.body())
                 } else {
-                    customerResult.value = BaseResponse.Error(response?.message())
+                    salesQuoteResult.value = BaseResponse.Error(response?.message())
                 }
 
             } catch (ex: Exception) {
-                customerResult.value = BaseResponse.Error(ex.message)
+                salesQuoteResult.value = BaseResponse.Error(ex.message)
+            }
+        }
+    }
+    fun getDetailSalesQuote(id:String,context: Context) {
+        salesQuoteDetailResult.value = BaseResponse.Loading()
+        viewModelScope.launch {
+            try {
+                val response = salesQuoteRepo.getDetailSalsesQuote(context,id)
+                if (response?.code() == 200) {
+                    salesQuoteDetailResult.value = BaseResponse.Success(response.body())
+                } else {
+                    salesQuoteDetailResult.value = BaseResponse.Error(response?.message())
+                }
+
+            } catch (ex: Exception) {
+                salesQuoteDetailResult.value = BaseResponse.Error(ex.message)
             }
         }
     }

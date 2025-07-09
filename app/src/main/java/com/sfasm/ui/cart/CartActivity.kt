@@ -1,16 +1,21 @@
 package com.sfasm.ui.cart
 
+import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
 import com.sfasm.base.BaseResponse
+import com.sfasm.data.remote.request.Item
+import com.sfasm.data.remote.request.SalesQuoteRequest
 import com.sfasm.data.remote.request.qtyCartRequest
 import com.sfasm.data.remote.response.Cart
 import com.sfasm.databinding.ActivityCartBinding
+import com.sfasm.ui.customer.ChooseCustomerActivity
 import com.sfasm.utils.LoadingDialog
+
 
 class CartActivity : AppCompatActivity(),CartListener<Cart> {
 
@@ -151,6 +156,28 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
                 }
             }
         }
+        binding.btnOrder.setOnClickListener {
+            val intent = Intent(this@CartActivity, ChooseCustomerActivity::class.java)
+            val datacart = CartAdapter.getDataCheked()
+            val items = ArrayList<Item>()
+            for(i in datacart.indices){
+                val item = Item(
+                    itemId = datacart[i].systemid,
+                    metricId = datacart[i].metricId,
+                    sortOrder = i,
+                    unitPrice = datacart[i].price,
+                    qty = datacart[i].qty
+                )
+                items.add(item)
+            }
+
+            val sales = SalesQuoteRequest(
+                systemid = "", docNo = "", customerId = "", items = items
+            )
+            val param = Gson().toJson(sales)
+            intent.putExtra("data", param.toString())
+            startActivity(intent)
+        }
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE
@@ -166,6 +193,7 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
 
     override fun onResume() {
         super.onResume()
+        datas.clear()
         CartAdapter.clearData()
         viewModel.getListChart(1,this)
     }

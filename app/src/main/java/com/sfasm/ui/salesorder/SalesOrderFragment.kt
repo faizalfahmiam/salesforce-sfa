@@ -8,21 +8,18 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sfasm.R
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.response.Customer
-import com.sfasm.databinding.FragmentHomeBinding
+import com.sfasm.data.remote.response.SalesQuote
 import com.sfasm.databinding.FragmentSalesOrderBinding
-import com.sfasm.ui.visit.VisitAdapter
 import com.sfasm.ui.visit.VisitCustomerActivity
-import com.sfasm.ui.visit.VisitViewModel
 import com.sfasm.utils.ConfirmationDialog
 
-class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
+class SalesOrderFragment : Fragment(),SalesOrderClickListener<SalesQuote> {
 
     private lateinit var binding: FragmentSalesOrderBinding
     private val viewModel by viewModels<SalesOrderViewModel>()
-    private lateinit var CustomerAdapter: SalesOrderAdapter
+    private lateinit var salesOrderAdapter: SalesOrderAdapter
     private lateinit var linearLayoutManager: LinearLayoutManager
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,12 +33,12 @@ class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViewModel()
-       // viewModel.getCustomers(1,requireContext())
+
     }
 
     private fun initViewModel() {
         initAdapter()
-        viewModel.customerResult.observe(this) {
+        viewModel.salesQuoteResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {
                     showLoading()
@@ -50,14 +47,13 @@ class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
                 is BaseResponse.Success -> {
                     stopLoading()
                     val datap = it.data?.data
-                    datap?.data.let { prod ->
-                        CustomerAdapter.setData(prod)
+                    datap?.SalesQuotes.let { prod ->
+                        salesOrderAdapter.setData(prod)
                     }
                     binding.rvList.apply {
                         layoutManager = linearLayoutManager
-                        adapter = CustomerAdapter
+                        adapter = salesOrderAdapter
                     }
-                    stopLoading()
                 }
 
                 is BaseResponse.Error -> {
@@ -72,36 +68,27 @@ class SalesOrderFragment : Fragment(),SalesOrderClickListener<Customer> {
             val intent = Intent(requireContext(), AddOrderActivity::class.java)
             startActivity(intent)
         }
-        binding.itemOrder.setOnClickListener {
-            val intent = Intent(requireContext(), DetailOrderActivity::class.java)
-            startActivity(intent)
-        }
     }
     fun showLoading() {
         binding.pbLoading.visibility = View.VISIBLE
     }
     fun initAdapter() {
-        CustomerAdapter = SalesOrderAdapter (this)
+        salesOrderAdapter = SalesOrderAdapter (this)
         linearLayoutManager = LinearLayoutManager(context)
     }
     fun stopLoading() {
         binding.pbLoading.visibility = View.GONE
     }
 
-    override fun onItemClick(position: Int, item: Customer) {
-        val dialog = ConfirmationDialog(
-            context = requireContext(),
-            title = "Apakah Anda yakin akan kunjungan?",
-            onYesClicked = {
-                // Aksi jika tombol "Ya" ditekan
-                val intent = Intent(requireContext(), VisitCustomerActivity::class.java)
-                intent.putExtra("brandid", item.systemid)
-                startActivity(intent)
-            },
-            onNoClicked = {
-                // Aksi jika tombol "Tidak" ditekan
-            }
-        )
-        dialog.show()
+    override fun onItemClick(position: Int, item: SalesQuote) {
+        val intent = Intent(requireContext(), DetailOrderActivity::class.java)
+        intent.putExtra("id",item.systemid)
+        startActivity(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        salesOrderAdapter.clearData()
+        viewModel.getSalesQuote(1,requireContext())
     }
 }

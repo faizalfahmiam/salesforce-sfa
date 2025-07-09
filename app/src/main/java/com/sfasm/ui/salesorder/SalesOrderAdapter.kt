@@ -13,17 +13,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.sfasm.R
 import com.sfasm.data.remote.response.Customer
 import com.sfasm.data.remote.response.Product
+import com.sfasm.data.remote.response.SalesQuote
 
-interface SalesOrderClickListener<Customer> {
-    fun onItemClick(position: Int, item: Customer)
+interface SalesOrderClickListener<SalesQuote> {
+    fun onItemClick(position: Int, item: SalesQuote)
 }
-class SalesOrderAdapter(  private val listener: SalesOrderClickListener<Customer>) :
+class SalesOrderAdapter(  private val listener: SalesOrderClickListener<SalesQuote>) :
         RecyclerView.Adapter<SalesOrderAdapter.SingleViewHolder>() {
 
     private var selected = -1
     var row_index=0
-    private var datas = ArrayList<Customer>()
-    fun setData(data: List<Customer>?) {
+    private var datas = ArrayList<SalesQuote>()
+    fun setData(data: List<SalesQuote>?) {
         if (data == null) return
         datas.addAll(data)
     }
@@ -41,7 +42,9 @@ class SalesOrderAdapter(  private val listener: SalesOrderClickListener<Customer
         datas.removeAt(pos)
         notifyItemRemoved(pos)
     }
-
+    fun clearData() {
+        datas.clear()
+    }
     fun setSelection(position: Int) {
         selected = position
         notifyDataSetChanged()
@@ -49,7 +52,7 @@ class SalesOrderAdapter(  private val listener: SalesOrderClickListener<Customer
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SingleViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_customer, parent, false)
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_sales_quote, parent, false)
         return SingleViewHolder(view)
     }
 
@@ -58,17 +61,17 @@ class SalesOrderAdapter(  private val listener: SalesOrderClickListener<Customer
     }
 
     override fun onBindViewHolder(holder: SingleViewHolder, position: Int) {
-        val product = datas[position]
+        val sales = datas[position]
         val cont = holder.itemView.context
-        holder.namaProduk.text = product.name.toString()
-        holder.stok.text = product.phone.toString()
+        holder.namaProduk.text = sales.docNo
+        holder.stok.text = sales.statusMemo
         holder.ivNext.setOnClickListener {
 //            val intent = Intent(cont, DetailProductActivity::class.java)
 //            intent.putExtra("brandid", product.systemid)
 //            cont.startActivity(intent)
         }
         holder.itemView.setOnClickListener {
-            listener.onItemClick(position, product)
+            listener.onItemClick(position, sales)
 //            val intent = Intent(cont, DetailCustomerActivity::class.java)
 //            Log.e("brandid","${product.systemid}")
 //            intent.putExtra("brandid", product.systemid)

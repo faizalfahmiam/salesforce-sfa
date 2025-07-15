@@ -120,6 +120,7 @@ class ProductFragment : Fragment() , ProductClickListener<Product>{
                             ) { selectedType,value ->
                                 // Handle the selected type and value
                                 selectedMetricId=typesId[types.indexOf(selectedType)]
+                                selectedQty = value
                                 val param = CartRequest(
                                     itemId = selectedItem.systemid,
                                     qty = selectedQty,

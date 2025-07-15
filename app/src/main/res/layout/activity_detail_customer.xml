@@ -50,7 +50,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Nama Konsumen"
         android:textColor="@color/gray"
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/tvCustomerNameLabel"
@@ -75,7 +74,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Alamat Konsumen"
         android:textColor="@color/gray"
         android:textSize="14sp"
         app:layout_constraintTop_toBottomOf="@id/tvCustomerAddressLabel"
@@ -113,11 +111,34 @@
         android:id="@+id/btnSaveVisit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         android:backgroundTint="@color/orange"
         android:layout_marginTop="24dp"
         android:text="Kunjungi Konsumen ini"
         android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@id/tvCustomerCredit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <TextView
+        android:id="@+id/tvCustomerCreditLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Kredit Limit"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/tvCustomerStatus"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCustomerCredit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/gray"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvCustomerCreditLabel"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
     <Button
@@ -130,18 +151,6 @@
         android:text="Batalkan Konsumen ini"
         android:textColor="@color/white"
         app:layout_constraintTop_toBottomOf="@id/tvCustomerStatus"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-    <!-- Save Button -->
-    <Button
-        android:id="@+id/btnToCart"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="@color/orange"
-        android:text="Order"
-        android:textColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/btnSaveVisit"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

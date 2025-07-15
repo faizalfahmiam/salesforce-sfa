@@ -22,6 +22,8 @@ import com.sfasm.ui.visit.VisitCustomerActivity
 import com.sfasm.utils.ConfirmationDialog
 import com.sfasm.utils.ConfirmationDialogVisit
 import com.sfasm.utils.SessionManager
+import java.text.NumberFormat
+import java.util.Locale
 
 class DetailCustomerActivity : AppCompatActivity() {
 
@@ -47,6 +49,8 @@ class DetailCustomerActivity : AppCompatActivity() {
                     stopLoading()
                     val data = it.data?.data
                     binding.tvCustomerName.text = data?.name
+                    binding.tvCustomerAddress.text = data?.address
+                    binding.tvCustomerCredit.text = rupiah(data?.creditUsed?.toDouble())+"/"+rupiah(data?.creditLimit?.toDouble())
                    // processLogin(it.data)
                 }
 
@@ -68,9 +72,11 @@ class DetailCustomerActivity : AppCompatActivity() {
                     stopLoading()
                     val data = it.data?.data
                     binding.tvCustomerName.text = data?.name
+                    binding.tvCustomerAddress.text = data?.address
                     binding.tvCustomerStatusLabel.visibility = View.VISIBLE
                     binding.tvCustomerStatus.visibility = View.VISIBLE
                     binding.tvCustomerStatus.text = data?.statusApprovalMemo
+                    binding.tvCustomerCredit.text = rupiah(data?.creditUsed?.toDouble())+"/"+rupiah(data?.creditLimit?.toDouble())
                     // processLogin(it.data)
                 }
 
@@ -90,10 +96,6 @@ class DetailCustomerActivity : AppCompatActivity() {
             viewModel.getDetailCustomer(brandid ?: "0", this)
         }else{
             viewModel.getDetailNewCustomer(brandid ?: "0", this)
-        }
-        binding.btnToCart.setOnClickListener {
-            val intent = Intent(this, AddOrderActivity::class.java)
-            startActivity(intent)
         }
         binding.btnSaveVisit.setOnClickListener {
             val dialog = ConfirmationDialogVisit(
@@ -140,5 +142,10 @@ class DetailCustomerActivity : AppCompatActivity() {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
     }
 
+    fun rupiah(number: Double?): String{
+        val localeID =  Locale("in", "ID")
+        val numberFormat = NumberFormat.getCurrencyInstance(localeID)
+        return numberFormat.format(number).toString()
+    }
 
 }

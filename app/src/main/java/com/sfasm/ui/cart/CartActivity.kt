@@ -203,16 +203,24 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
     }
 
     override fun deleteCart(position: Int, item: Cart) {
-        if(CartAdapter.getDataCheked().isNotEmpty()) binding.tvDelete.visibility = View.VISIBLE
+        if(CartAdapter.getDataCheked().isNotEmpty()) {
+            binding.tvDelete.visibility = View.VISIBLE
+            binding.btnOrder.visibility=View.VISIBLE
+        }
         else binding.tvDelete.visibility = View.GONE
     }
 
     override fun plusCart(position: Int, item: Cart) {
+        if(CartAdapter.getDataCheked().isNotEmpty()) binding.btnOrder.visibility=View.VISIBLE
         val param = qtyCartRequest(item.qty)
         viewModel.updateQtyChartItem(this,item.systemid?:"",param)
     }
 
     override fun minusCart(position: Int, item: Cart) {
+        if(CartAdapter.getDataCheked().isEmpty()) {
+            binding.tvDelete.visibility = View.GONE
+            binding.btnOrder.visibility=View.GONE
+        }
         val param = qtyCartRequest(item.qty)
         viewModel.updateQtyChartItem(this,item.systemid?:"",param)
     }

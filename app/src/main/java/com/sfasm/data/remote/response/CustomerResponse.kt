@@ -110,6 +110,9 @@ data class DetailCustomer (
     @Expose
     var name: String? = null,
 
+    @SerializedName("address")
+    @Expose
+    var address: String? = null,
     @SerializedName("phone")
     @Expose
     var phone: String? = null,
@@ -192,5 +195,13 @@ data class DetailCustomer (
 
     @SerializedName("status_void_memo")
     @Expose
-    var statusVoidMemo: String? = null
+    var statusVoidMemo: String? = null,
+
+    @SerializedName("credit_limit")
+    @Expose
+    var creditLimit: Long? = null,
+
+    @SerializedName("credit_used")
+    @Expose
+    var creditUsed: Long? = null
 )

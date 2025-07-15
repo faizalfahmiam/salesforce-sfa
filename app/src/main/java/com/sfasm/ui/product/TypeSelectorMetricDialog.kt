@@ -42,8 +42,13 @@ class TypeSelectorMetricDialog(
         btnConfirm.setOnClickListener {
             val selectedType = spinnerType.selectedItem.toString()
             val value = etValue.text.toString().toInt()
-            onConfirm(selectedType, value)
-            dialog.dismiss()
+            if(value>0){
+                onConfirm(selectedType, value)
+                dialog.dismiss()
+            }else{
+                onConfirm(selectedType, 1)
+                dialog.dismiss()
+            }
         }
     }
 

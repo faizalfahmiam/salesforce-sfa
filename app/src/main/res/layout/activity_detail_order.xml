@@ -23,133 +23,176 @@
         app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/clInformationOrder"
+        android:id="@+id/cvContent"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="24dp"
-        android:background="@drawable/bg_outline_bw"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/cardSummary"
         app:layout_constraintStart_toStartOf="@+id/btnBack"
         app:layout_constraintTop_toBottomOf="@+id/btnBack">
 
-        <TextView
-            android:id="@+id/tvOrderInfoTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Informasi Order"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvOrderStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:background="#4CAF50"
-            android:padding="5dp"
-            android:text="Diterima"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            app:layout_constraintBottom_toBottomOf="@+id/tvOrderInfoTitle"
-            app:layout_constraintStart_toEndOf="@+id/tvOrderInfoTitle"
-            app:layout_constraintTop_toTopOf="@+id/tvOrderInfoTitle" />
-
-        <TextView
-            android:id="@+id/etNoOrder"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clInformationOrder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="SQ-25/06/0001"
-            android:inputType="text"
-            android:background="@drawable/bg_edittext"
-            app:layout_constraintTop_toBottomOf="@id/tvOrderInfoTitle"
+            android:background="@drawable/bg_outline_bw"
+            android:padding="24dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/etCustomerName"
+            <TextView
+                android:id="@+id/tvOrderInfoTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Informasi Order"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvOrderStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:background="#4CAF50"
+                android:padding="5dp"
+                android:text="Diterima"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toBottomOf="@+id/tvOrderInfoTitle"
+                app:layout_constraintStart_toEndOf="@+id/tvOrderInfoTitle"
+                app:layout_constraintTop_toTopOf="@+id/tvOrderInfoTitle" />
+
+            <TextView
+                android:id="@+id/etNoOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_edittext"
+                android:hint="SQ-25/06/0001"
+                android:inputType="text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvOrderInfoTitle" />
+
+            <TextView
+                android:id="@+id/etCustomerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_edittext"
+                android:hint="11,STAND/YANTI PSR.HARTACO (MUH. YASIN-73081901070000058)"
+                android:inputType="text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etNoOrder" />
+
+            <TextView
+                android:id="@+id/etMemo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_edittext"
+                android:hint="085215223118"
+                android:inputType="text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etCustomerName" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Order Details Section -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clDetailOrder"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="11,STAND/YANTI PSR.HARTACO (MUH. YASIN-73081901070000058)"
-            android:inputType="text"
-            android:background="@drawable/bg_edittext"
-            app:layout_constraintTop_toBottomOf="@id/etNoOrder"
+            android:layout_height="0dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_outline_bw"
+            android:elevation="5dp"
+            android:padding="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/clInformationOrder">
 
-        <TextView
-            android:id="@+id/etMemo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="085215223118"
-            android:inputType="text"
-            android:background="@drawable/bg_edittext"
-            app:layout_constraintTop_toBottomOf="@id/etCustomerName"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <TextView
+                android:id="@+id/tvOrderDetailsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detail Order"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <!-- Order Details Section -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/clDetailOrder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:elevation="5dp"
-        android:layout_marginTop="24dp"
-        android:padding="24dp"
-        android:background="@drawable/bg_outline_bw"
-        app:layout_constraintStart_toStartOf="@+id/btnBack"
-        app:layout_constraintTop_toBottomOf="@+id/clInformationOrder">
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/nsContent"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:scrollbars="vertical|horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvOrderDetailsTitle">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvOrderDetailsTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Detail Order"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvProductList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        tools:itemCount="6"
+                        tools:listitem="@layout/item_product_sales" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvProductList"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:layout_constraintTop_toBottomOf="@id/tvOrderDetailsTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:itemCount="2"
-            tools:listitem="@layout/item_product_sales" />
+            </androidx.core.widget.NestedScrollView>
 
-        <!-- Add Product Button -->
+            <!-- Add Product Button -->
+            <Button
+                android:id="@+id/btnAddProduct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/black"
+                android:text="Tambah"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@+id/tvOrderDetailsTitle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvOrderDetailsTitle" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Summary Section -->
+
         <Button
-            android:id="@+id/btnAddProduct"
-            android:layout_width="wrap_content"
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/black"
+            android:backgroundTint="@color/orange"
+            android:text="Order"
             android:textAllCaps="false"
-            android:visibility="gone"
-            android:text="Tambah"
             android:textColor="@color/white"
-            app:layout_constraintBottom_toBottomOf="@+id/tvOrderDetailsTitle"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvOrderDetailsTitle" />
+            app:layout_constraintStart_toStartOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <!-- Summary Section -->
     <LinearLayout
         android:id="@+id/cardSummary"
         android:background="@drawable/bg_outline_bw"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/nsContent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="10dp"
         app:cardElevation="4dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnSave"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -233,17 +276,4 @@
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
-    <Button
-        android:id="@+id/btnSave"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/orange"
-        android:text="Order"
-        android:visibility="gone"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

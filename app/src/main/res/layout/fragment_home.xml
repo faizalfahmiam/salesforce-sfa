@@ -25,6 +25,14 @@
             android:layout_marginEnd="10dp"
             android:background="@drawable/bg_rounded_black"
             android:orientation="vertical">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvxTotalorder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Pesanan"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvxTotalSales"
@@ -32,7 +40,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:textStyle="bold"
-                android:text="Total  Deliver"
+                android:text="Terkirim"
                 android:textColor="@color/white"
                 android:textSize="12sp" />
 
@@ -44,14 +52,14 @@
                 android:text="0"
                 android:textStyle="bold"
                 android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:textSize="16sp" />
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvxTotalNotdeliver"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:textStyle="bold"
-                android:text="Total Not Deliver"
+                android:text="Belum Terkirim"
                 android:textColor="@color/white"
                 android:textSize="12sp" />
 
@@ -63,7 +71,7 @@
                 android:text="2"
                 android:textStyle="bold"
                 android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:textSize="16sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -86,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:textStyle="bold"
-                android:text="Total Visit"
+                android:text="Kunjungan"
                 android:textColor="@color/black"
                 android:textSize="18sp" />
 
@@ -118,10 +126,9 @@
         android:id="@+id/rvCustomer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitle"
-        tools:layout_editor_absoluteX="24dp" />
+        android:layout_marginBottom="6dp"/>
 
     <ProgressBar
         android:id="@+id/pbLoading"

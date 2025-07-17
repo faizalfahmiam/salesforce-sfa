@@ -7,11 +7,22 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
+import com.sfasm.R
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.request.CheckInRequest
 import com.sfasm.databinding.ActivityVisitCustomerBinding
@@ -19,20 +30,27 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 
-class VisitCustomerActivity : AppCompatActivity() {
+class VisitCustomerActivity : AppCompatActivity() , OnMapReadyCallback {
 
     private lateinit var binding: ActivityVisitCustomerBinding
     private val viewModel by viewModels<VisitViewModel>()
     private val PERMISSION_CODE = 1000
     private val IMAGE_CAPTURE_CODE = 1001
     private val MY_CAMERA_REQUEST_CODE = 100
+    private lateinit var mMap: GoogleMap
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
     var vFilename: String = ""
     var idSystem="0"
+    var currentLatLng = LatLng(0.0, 0.0)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityVisitCustomerBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+        val mapFragment = supportFragmentManager
+            .findFragmentById(R.id.map) as SupportMapFragment
+        mapFragment.getMapAsync(this)
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
         binding.btnBack.setOnClickListener {
             onBackPressed()
         }
@@ -176,13 +194,55 @@ class VisitCustomerActivity : AppCompatActivity() {
             val long = 0.0
             val param=CheckInRequest(
                 note = note,
-                latitude = lat,
-                longitude = long
+                latitude = currentLatLng.latitude,
+                longitude = currentLatLng.longitude
             )
             viewModel.saveCheckIn(param,idSystem ?: "0",this@VisitCustomerActivity)
         }
     }
     fun longToast(str:String){
         Toast.makeText(this, "$str", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onMapReady(googleMap: GoogleMap) {
+        mMap = googleMap
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            // here to request the missing permissions, and then overriding
+            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            //                                          int[] grantResults)
+            // to handle the case where the user grants the permission. See the documentation
+            // for ActivityCompat#requestPermissions for more details.
+            return
+        }
+        enableMyLocation()
+    }
+    private fun enableMyLocation() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+            != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 1)
+            return
+        }
+        mMap.isMyLocationEnabled = true
+        mMap.uiSettings.isMyLocationButtonEnabled = true
+        fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+            location?.let {
+                 currentLatLng = LatLng(it.latitude, it.longitude)
+                val currentLatLngCus = LatLng(-7.007564,107.6020539)
+                Log.e("currentLatLng",currentLatLng.toString())
+                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 17f))
+                mMap.addMarker(MarkerOptions().position(currentLatLng).title("Kamu"))
+                mMap.addMarker(MarkerOptions().position(currentLatLngCus).title("Konsumen"))
+            }
+        }
     }
 }

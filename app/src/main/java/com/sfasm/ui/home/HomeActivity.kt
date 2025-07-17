@@ -1,14 +1,21 @@
 package com.sfasm.ui.home
 
+import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.GestureDetector
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.sfasm.R
 import com.sfasm.databinding.ActivityHomeBinding
+import com.sfasm.service.LocationService
 import com.sfasm.ui.auth.LoginActivity
 import com.sfasm.ui.cart.CartActivity
 import com.sfasm.ui.customer.CustomerFragment
@@ -24,11 +31,20 @@ class HomeActivity : AppCompatActivity() {
     lateinit var bottomNav : BottomNavigationView
     private lateinit var gestureDetector: GestureDetector
     private val swipeSensitivity = 100
+    @RequiresApi(Build.VERSION_CODES.Q)
+    val permissions = arrayOf(
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_BACKGROUND_LOCATION
+    )
+
+    @RequiresApi(Build.VERSION_CODES.Q)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
+        startLocationService(this)
         openFragment(HomeFragment())
         binding.bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
@@ -103,5 +119,9 @@ class HomeActivity : AppCompatActivity() {
     }
     fun<T> Any.safeCast(): T? {
         return this as? T
+    }
+    fun startLocationService(context: Context) {
+        val intent = Intent(context, LocationService::class.java)
+        ContextCompat.startForegroundService(context, intent)
     }
 }

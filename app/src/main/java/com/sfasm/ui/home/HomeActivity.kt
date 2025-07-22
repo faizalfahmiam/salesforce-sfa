@@ -6,11 +6,13 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.GestureDetector
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.sfasm.R
@@ -28,6 +30,7 @@ import com.sfasm.utils.SessionManager
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHomeBinding
+    private val viewModel by viewModels<HomeViewModel>()
     lateinit var bottomNav : BottomNavigationView
     private lateinit var gestureDetector: GestureDetector
     private val swipeSensitivity = 100
@@ -46,6 +49,7 @@ class HomeActivity : AppCompatActivity() {
         setContentView(view)
         startLocationService(this)
         openFragment(HomeFragment())
+        viewModel.getUser(this)
         binding.bottomNav.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.home -> {

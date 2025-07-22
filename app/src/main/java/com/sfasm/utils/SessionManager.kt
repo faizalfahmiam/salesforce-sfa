@@ -7,6 +7,7 @@ import com.sfasm.R
 object SessionManager {
 
     const val USER_TOKEN = "user_token"
+    const val USER_DATA = "user_data"
 
     /**
      * Function to save auth token
@@ -20,6 +21,16 @@ object SessionManager {
      */
     fun getToken(context: Context): String? {
         return getString(context, USER_TOKEN)
+    }
+    fun saveDataUser(context: Context, token: String) {
+        saveString(context, USER_DATA, token)
+    }
+
+    /**
+     * Function to fetch auth token
+     */
+    fun getDataUSer(context: Context): String? {
+        return getString(context, USER_DATA)
     }
 
     fun saveString(context: Context, key: String, value: String) {

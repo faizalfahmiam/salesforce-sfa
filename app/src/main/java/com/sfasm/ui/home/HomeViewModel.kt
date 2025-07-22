@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NO_HISTORY
+import android.util.Log
 import androidx.lifecycle.*
 import com.sfasm.base.BaseModel
 import com.sfasm.base.BaseResponse
@@ -64,5 +65,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 customerResult.value = BaseResponse.Error(ex.message)
             }
         }
+    }
+    fun getUser(context: Context){
+        val data = SessionManager.getDataUSer(context)
+        if(data==null){
+
+        }
+        Log.e("user", data.toString())
     }
 }

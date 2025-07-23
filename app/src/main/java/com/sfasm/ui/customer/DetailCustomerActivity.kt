@@ -71,8 +71,13 @@ class DetailCustomerActivity : AppCompatActivity(), OnMapReadyCallback  {
                     val data = it.data?.data
                     binding.tvCustomerName.text = data?.name
                     binding.tvCustomerAddress.text = data?.address
+                    if(data?.address==null){
+                        binding.tvCustomerAddress.text = "Data belum tersedia"
+                    }
                     binding.tvCustomerCredit.text = rupiah(data?.creditUsed?.toDouble())+"/"+rupiah(data?.creditLimit?.toDouble())
-                   // processLogin(it.data)
+                    if(data?.creditLimit==null){
+                        binding.tvCustomerCredit.text = "Data belum tersedia"
+                    }
                 }
 
                 is BaseResponse.Error -> {

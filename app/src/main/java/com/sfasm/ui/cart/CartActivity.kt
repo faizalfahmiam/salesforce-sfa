@@ -14,6 +14,8 @@ import com.sfasm.data.remote.request.qtyCartRequest
 import com.sfasm.data.remote.response.Cart
 import com.sfasm.databinding.ActivityCartBinding
 import com.sfasm.ui.customer.ChooseCustomerActivity
+import com.sfasm.ui.visit.VisitCustomerActivity
+import com.sfasm.utils.ConfirmationDialog
 import com.sfasm.utils.LoadingDialog
 
 
@@ -122,39 +124,52 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
         binding.cbAll.setOnCheckedChangeListener { buttonView, isChecked ->
             if(isChecked){
                 binding.tvDelete.visibility = View.VISIBLE
+                binding.btnOrder.visibility = View.VISIBLE
                 CartAdapter.setCheckedAll()
             }else{
                 CartAdapter.setUnCheckedAll()
                 binding.tvDelete.visibility = View.GONE
+                binding.btnOrder.visibility = View.GONE
             }
         }
         binding.tvDelete.setOnClickListener {
             val qtyslected = CartAdapter.getDataCheked().size
-            val allata = CartAdapter.getData().size
-            if(binding.cbAll.isChecked||allata==qtyslected){
-                val carts =  CartAdapter.getDataCheked()
-                for (i in carts.indices){
-                    viewModel.deleteChartItem(this,carts[i].systemid?:"0")
-                    CartAdapter.clearData()
-                }
-                binding.tvDelete.visibility = View.GONE
-                binding.cvBottom.visibility = View.GONE
-            }else{
-                val carts =  CartAdapter.getDataCheked()
-                for (i in carts.indices){
-                    viewModel.deleteChartItem(this,carts[i].systemid?:"0")
-                }
-                if(carts.size>1){
-                    CartAdapter.deleteDataSelected()
-                }
-                else{
-                    val carts =  CartAdapter.getDataCheked()
-                    for (i in carts.indices){
-                        CartAdapter.deleteData(carts[i])
-                    }
+            val dialog = ConfirmationDialog(
+                context = this,
+                title = "Apakah Anda yakin akan menghapus $qtyslected item?",
+                onYesClicked = {
+                    val allata = CartAdapter.getData().size
+                    if(binding.cbAll.isChecked||allata==qtyslected){
+                        val carts =  CartAdapter.getDataCheked()
+                        for (i in carts.indices){
+                            viewModel.deleteChartItem(this,carts[i].systemid?:"0")
+                            CartAdapter.clearData()
+                        }
+                        binding.tvDelete.visibility = View.GONE
+                        binding.cvBottom.visibility = View.GONE
+                    }else{
+                        val carts =  CartAdapter.getDataCheked()
+                        for (i in carts.indices){
+                            viewModel.deleteChartItem(this,carts[i].systemid?:"0")
+                        }
+                        if(carts.size>1){
+                            CartAdapter.deleteDataSelected()
+                        }
+                        else{
+                            val carts =  CartAdapter.getDataCheked()
+                            for (i in carts.indices){
+                                CartAdapter.deleteData(carts[i])
+                            }
 
+                        }
+                    }
+                },
+                onNoClicked = {
+                    // Aksi jika tombol "Tidak" ditekan
                 }
-            }
+            )
+            dialog.show()
+
         }
         binding.btnOrder.setOnClickListener {
             val intent = Intent(this@CartActivity, ChooseCustomerActivity::class.java)
@@ -196,6 +211,10 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
         datas.clear()
         CartAdapter.clearData()
         viewModel.getListChart(1,this)
+        binding.cbAll.setChecked(false)
+        binding.tvDelete.visibility = View.GONE
+        binding.btnOrder.visibility = View.GONE
+
     }
 
     override fun onItemClick(position: Int, item: Cart) {
@@ -207,7 +226,10 @@ class CartActivity : AppCompatActivity(),CartListener<Cart> {
             binding.tvDelete.visibility = View.VISIBLE
             binding.btnOrder.visibility=View.VISIBLE
         }
-        else binding.tvDelete.visibility = View.GONE
+        else {
+            binding.tvDelete.visibility = View.GONE
+            binding.btnOrder.visibility = View.GONE
+        }
     }
 
     override fun plusCart(position: Int, item: Cart) {

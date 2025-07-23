@@ -199,9 +199,9 @@ data class DetailCustomer (
 
     @SerializedName("credit_limit")
     @Expose
-    var creditLimit: Long? = null,
+    var creditLimit: Double? = null,
 
     @SerializedName("credit_used")
     @Expose
-    var creditUsed: Long? = null
+    var creditUsed: Double? = null
 )

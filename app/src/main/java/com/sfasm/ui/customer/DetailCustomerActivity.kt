@@ -47,7 +47,7 @@ class DetailCustomerActivity : AppCompatActivity(), OnMapReadyCallback  {
     private val viewModel by viewModels<CustomerViewModel>()
     private lateinit var mMap: GoogleMap
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-
+    var currentLatLngCus = LatLng(0.0,0.0)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDetailCustomerBinding.inflate(layoutInflater)
@@ -69,6 +69,7 @@ class DetailCustomerActivity : AppCompatActivity(), OnMapReadyCallback  {
                 is BaseResponse.Success -> {
                     stopLoading()
                     val data = it.data?.data
+                    currentLatLngCus =  LatLng(data?.latitude ?: 0.0,data?.longitude ?: 0.0)
                     binding.tvCustomerName.text = data?.name
                     binding.tvCustomerAddress.text = data?.address
                     if(data?.address==null){
@@ -207,8 +208,6 @@ class DetailCustomerActivity : AppCompatActivity(), OnMapReadyCallback  {
         fusedLocationClient.lastLocation.addOnSuccessListener { location ->
             location?.let {
                 val currentLatLng = LatLng(it.latitude, it.longitude)
-                val currentLatLngCus = LatLng(-7.007564,107.6020539)
-                Log.e("currentLatLng",currentLatLng.toString())
                 mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 17f))
                 mMap.addMarker(MarkerOptions().position(currentLatLng).title("Kamu"))
                 mMap.addMarker(MarkerOptions().position(currentLatLngCus).title("Konsumen"))

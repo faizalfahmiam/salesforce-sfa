@@ -57,6 +57,11 @@ interface CustomerApi {
 
     @GET("api-sfa-android/v1/home")
     suspend fun getCustomersHome(@Header("Authorization") token: String): Response<BaseModel<HomeResponse>>
+    @GET("api-sfa-android/v1/customer-proposals/search")
+    suspend fun filterNewCustomers(@Header("Authorization") token: String,
+                                   @Query("status") status: String,
+                                   @Query("page") page: Int,
+                                   @Query("size") limit: Int): Response<BaseModel<NewCustomersResponse>>
     companion object {
         fun getApi(): CustomerApi? {
             return ApiClient.client.create(CustomerApi::class.java)

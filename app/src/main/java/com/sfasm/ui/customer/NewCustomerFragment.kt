@@ -2,28 +2,23 @@ package com.sfasm.ui.customer
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.SearchView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.sfasm.R
 import com.sfasm.base.BaseResponse
 import com.sfasm.data.remote.response.Customer
 import com.sfasm.data.remote.response.Product
-import com.sfasm.databinding.FragmentCustomerBinding
 import com.sfasm.databinding.FragmentCustomerNewBinding
-import com.sfasm.databinding.FragmentProductBinding
-import com.sfasm.databinding.FragmentScanqrBinding
-import com.sfasm.ui.home.HomeActivity
-import com.sfasm.ui.product.ProductAdapter
-import com.sfasm.ui.product.ProductViewModel
 import com.sfasm.utils.EndlessRecyclerViewScrollListener
+
 
 class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
 
@@ -52,11 +47,39 @@ class NewCustomerFragment : Fragment(),CustomerClickListener<Customer>  {
     private fun initViewModel() {
         initAdapter()
         // Data for the Spinner
-        val items = listOf("PILIH STATUS","APPROVED", "NOT APPROVED", "CANCELLED")
+        val items = listOf("Pilih status","Disetujui","Belum disetujui", "Tidak disetujui", "Dibatalkan")
         val sadapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, items)
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spFilter.adapter = sadapter
-        val status= binding.spFilter.selectedItemPosition
+        val status = binding.spFilter.selectedItemPosition
+        binding.spFilter.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View, pos: Int, id: Long) {
+                val item = parent.getItemAtPosition(pos)
+                if(pos>0){
+                    CustomerAdapter.clearData()
+                    when(pos){
+                        1 ->{
+                            viewModel.filterNewCustomer("8",requireContext(),1)
+                        }
+                        2 ->{
+                            viewModel.filterNewCustomer("7",requireContext(),1)
+                        }
+                        3 ->{
+                            viewModel.filterNewCustomer("9",requireContext(),1)
+                        }
+                        4 ->{
+                            viewModel.filterNewCustomer("601",requireContext(),1)
+                        }
+                    }
+                }else{
+                    CustomerAdapter.clearData()
+                    viewModel.getNewCustomers(1,requireContext())
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+            }
+        }
         viewModel.NewCustomerResult.observe(this) {
             when (it) {
                 is BaseResponse.Loading -> {

@@ -56,4 +56,8 @@ class CustomerRepository {
         val token ="Bearer "+ SessionManager.getToken(context)
         return  CustomerApi.getApi()?.addNewCustomer(token,param)
     }
+    suspend fun filterNewCustomer(page:Int,context: Context,param:String): Response<BaseModel<NewCustomersResponse>>? {
+        val token ="Bearer "+ SessionManager.getToken(context)
+        return  CustomerApi.getApi()?.filterNewCustomers(token,param,page,PK_SIZE)
+    }
 }

@@ -152,6 +152,22 @@ class CustomerViewModel(application: Application) : AndroidViewModel(application
             }
         }
     }
+    fun filterNewCustomer(key:String,context: Context,page: Int) {
+        NewCustomerResult.value = BaseResponse.Loading()
+        viewModelScope.launch {
+            try {
+                val response = customerRepo.filterNewCustomer(page,context,key)
+                if (response?.code() == 200) {
+                    NewCustomerResult.value = BaseResponse.Success(response.body())
+                } else {
+                    NewCustomerResult.value = BaseResponse.Error(response?.message())
+                }
+
+            } catch (ex: Exception) {
+                NewCustomerResult.value = BaseResponse.Error(ex.message)
+            }
+        }
+    }
     fun addNewCustomer(param:NewCustomerRequest,context: Context) {
         messageResult.value = BaseResponse.Loading()
         viewModelScope.launch {

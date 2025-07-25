@@ -2,6 +2,7 @@ package com.sfasm.ui.visit
 
 import android.Manifest
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -10,9 +11,11 @@ import android.provider.MediaStore
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -144,7 +147,7 @@ class VisitCustomerActivity : AppCompatActivity() , OnMapReadyCallback {
         vFilename = "FOTO_" + timeStamp + ".jpg"
 
         // set direcory folder
-        val file = File("/sdcard/niabsen/", vFilename);
+        val file = File("/sdcard/sfasm/", vFilename);
         val image_uri = FileProvider.getUriForFile(this, this.getApplicationContext().getPackageName() + ".provider", file);
 
         cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, image_uri)
@@ -162,16 +165,16 @@ class VisitCustomerActivity : AppCompatActivity() , OnMapReadyCallback {
                     openCamera()
                 } else{
                     //permission from popup was denied
-                    longToast("Permission denied")
+                    requestCameraPermission()
                 }
             }
             MY_CAMERA_REQUEST_CODE->{
                 if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    Toast.makeText(this, "camera permission granted", Toast.LENGTH_LONG).show()
+                    //Toast.makeText(this, "camera permission granted", Toast.LENGTH_LONG).show()
                     openCamera()
                 } else {
-
-                    Toast.makeText(this, "camera permission denied", Toast.LENGTH_LONG).show()
+                    requestCameraPermission()
+                    //Toast.makeText(this, "camera permission denied", Toast.LENGTH_LONG).show()
 
                 }
             }
@@ -183,7 +186,7 @@ class VisitCustomerActivity : AppCompatActivity() , OnMapReadyCallback {
         if (resultCode == RESULT_OK) {
 
             //File object of camera image
-            val file = File("/sdcard/niabsen/", vFilename);
+            val file = File("/sdcard/sfasm/", vFilename);
            // longToast(file.toString())
 
             //Uri of camera image
@@ -244,5 +247,25 @@ class VisitCustomerActivity : AppCompatActivity() , OnMapReadyCallback {
                 mMap.addMarker(MarkerOptions().position(currentLatLngCus).title("Konsumen"))
             }
         }
+    }
+    fun hasCameraPermission(context: Context): Boolean {
+        return ContextCompat.checkSelfPermission(
+            context,
+            android.Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+    private val requestCameraPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+            if (isGranted) {
+                // Camera permission granted, proceed with camera operations
+                openCamera()
+            } else {
+                // Camera permission denied, handle accordingly (e.g., show a message)
+                requestCameraPermission()
+            }
+        }
+
+    fun requestCameraPermission() {
+        requestCameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
     }
 }
